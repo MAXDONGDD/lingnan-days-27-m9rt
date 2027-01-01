@@ -468,8 +468,7 @@ function newRestaurants(){
 }
 
 const outs=DAYS.length===8?[
- ['春秋航空','9C6432','09:55','11:55','T3',1220,'初三不赶早，机场午饭后直达酒店。先核对托运行李额度和选座费。'],
- ['中国国航','CA8353','08:15','10:10','T4',1047,'想进城吃午餐可以选这班。大巴接齐人后再确认能否赶在 12:45 前落座。']
+ ['中国国航','CA8353','08:15','10:10','T4',1047,'萧山 T4 早班机，前一晚安排好送机。抵达后先取行李，再按路况决定午餐地点。']
 ]:[
  ['中国国航','CA8353','08:15','09:55','T4',1047,'尽早落地，给午饭、酒店休息和看桥留时间。杭州出门较早。'],
  ['南方航空','CZ6418','09:55','11:55','T4',1010,'不赶早。机场午饭，下午优先休息，取消古城分组。']
@@ -478,6 +477,9 @@ const outs=DAYS.length===8?[
  ['南方航空','CZ8591','16:00','18:10','T4',940,'想早些回家可选，跳过市区午餐。'],
  ['中国国航','CA1734','19:05','21:15','T4',800,'展示价较低，先考虑孩子到家的时间。']
 ];
+if(store.outbound&&!outs.some(f=>f[1]===store.outbound)){
+ store.outbound=outs[0][1];save()
+}
 const outF=()=>outs.find(f=>f[1]===store.outbound)||outs[0],backTime=()=>store.flight||'17:50',backF=()=>backs.find(f=>f[2]===backTime()),lateArrival=()=>outF()[3]==='11:55';
 function ticketLink(ret){return 'https://flights.ctrip.com/online/list/oneway-'+(ret?'szx-hgh':'hgh-swa')+'?depdate=2027-02-'+(ret?'15':'0'+monthDay(0))+'&cabin=y&adult=1&child=0&infant=0'}
 function flightName(ret){
@@ -486,6 +488,7 @@ function flightName(ret){
  return f[0]+' '+f[1]+'　'+f[2]+'–'+f[3]+'　'+(ret?'宝安 T3 → 萧山 '+f[4]:'萧山 '+f[4]+' → 揭阳潮汕')
 }
 function arrivalNote(){
+ if(DAYS.length===8)return '10:10 落地，取行李和点名预留 45 分钟。若 10:55 包车出发，车程 60 至 90 分钟，预计 11:55 至 12:25 到潮州市区。'+(picked('0-1')?'请确认餐厅能在 12:45 前安排两桌，晚点就在机场吃。':'未确认市区两桌或遇延误，就在机场吃午饭，抵店时间相应顺延。');
  return lateArrival()?'机场午饭后再发车，约 15:00 至 16:00 到酒店。'+(DAYS.length===7?'分组先取消，看桥视体力。':'先休息，17:45 再一起吃饭。')+(picked('0-1')?' 已选市区午饭可能来不及，请调整。':''):'取行李与点名预留约 45 分钟，大巴另留 60 至 90 分钟。'+(picked('0-1')?'12:45 前能落座再进城吃，否则改在机场。':'先按机场用餐，也可联系市区餐厅。')
 }
 function flightText(){
@@ -512,7 +515,7 @@ function pickFlight(code){
 }
 function dayFlight(d,i,ev){
  let [time,title,note,what]=ev;
- if(!d&&!i)return [outF()[2],flightName(false),'落地后分组取行李、点名和核对行李件数。'+arrivalNote(),what];
+ if(!d&&!i)return [outF()[2],flightName(false),arrivalNote()+' 上车前分组核对人数和行李件数。',what];
  if(!d&&i===1&&lateArrival()&&picked('0-1'))return [time,title+' · 建议改在机场吃','11:55 落地后还要取行李和坐车，来不及赶市区午饭。餐厅选择已保留，决定改动前先核对已订状态。',what];
  if(!d&&i===2&&lateArrival()&&DAYS.length===7)return ['午后','入住休息','若 14:00 后才离开机场，今天先不进古城。','ch'];
  if(!d&&i===2&&DAYS.length===8&&lateArrival())return ['午后','包车直达温德姆','机场用过午餐再进城，车程预留 60 至 90 分钟。核对 9 间房，先安排午休。','ch'];
