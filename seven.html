@@ -22,9 +22,227 @@ select{appearance:none;padding-right:26px!important;background-image:linear-grad
 @media(max-width:970px){.nav button{padding:9px 11px}.brand{font-size:21px}.top .brand small{display:none}.slink{padding:8px 11px}.switcher a{gap:12px}.switcher small{font-size:13px}}
 @media(max-width:760px){.wrap{width:calc(100% - 28px)}.top{padding-top:13px;gap:11px}.top .brand small{display:inline;font-size:12px;letter-spacing:0;padding-left:8px}.top .slink{order:2;margin-left:auto}.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;order:3;width:100%;background:#e9ede6;padding:3px;border-radius:14px}.nav button{font-size:14px;line-height:1.3;padding:9px 1px;white-space:nowrap;border-radius:12px}.switcher{margin-bottom:10px;gap:8px}.switcher a{display:grid;grid-template-columns:18px 1fr;gap:0 7px;align-items:center;padding:9px 10px}.switcher small{grid-column:2/3;font-size:13px}.switcher span{font-size:15px}.hero{border-radius:16px;min-height:172px;padding:20px 16px}.hero h1{font-size:clamp(23px,6.7vw,32px);line-height:1.35;margin:5px 0}.hero p{font-size:14px;line-height:1.5}.hero:after{background:linear-gradient(0deg,#082820e8 0%,#10322f78 57%,#13291a00 99%)}.strip{margin:0 -4px;padding:8px 4px 10px;gap:4px}.strip button{padding:8px 11px}.strip small{font-size:13px}.strip b,.seg button,.mapTop b,.mapTop strong{font-size:14px}.strip i{display:none}.map{height:clamp(238px,33vh,320px)}.legend{font-size:12px;gap:5px 9px}.tip,.ev p,.rnotice p,.rstop p,.details p,.newrow p{font-size:15px;line-height:1.65}.choice .tag{font-size:12px}.ct b{font-size:14px}.ct span,.ct small,.rbtns .pill{font-size:13px}.choice img,.choice.on img{height:95px}.choice .ct{padding:8px 6px}.btn{white-space:normal}.itin,.planTab{padding:16px 13px}.planTab h2{font-size:23px}.rgrid{gap:12px}.rstop,.newrow{gap:11px}.rshelf{margin:6px 0 14px}.foot{margin-bottom:35px}.details .map{height:208px}.actions{flex-wrap:wrap}.rtable{font-size:13px}.lineitem{gap:12px}.note{padding:12px 13px}.rnotice{padding:13px}.mapTop{gap:6px}.rclock,.ticket small,.popfoot small{font-size:14px}input[type=number],input[type=time],select{font-size:16px!important}.gallery img{height:168px}.ev{margin-left:3px;padding-left:12px}.evhead h3{font-size:17px}.gallery button:only-child img{height:205px}}
 @media(max-width:365px){.top .brand small{display:none}.wrap{width:calc(100% - 20px)}.switcher a{padding:8px 5px;gap:0 5px}.switcher small{font-size:12px}.slink{font-size:13px}.ct span{font-size:12px}.seg button{padding:6px 7px}.mapTop{flex-wrap:wrap}.choice img,.choice.on img{height:80px}.itin{padding:15px 9px}.rtable td,.rtable th{padding:6px 3px}.rtable{font-size:12px}.ev{padding-left:8px}.rc b{font-size:14px}}
+.tripstamp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:#566c61;line-height:1.5;margin:0 0 12px}
+.tripstamp span{display:inline-block;border-radius:4px;background:#e5efe6;color:#195847;padding:3px 7px;font-weight:650;letter-spacing:.06em}
+.triptimes{margin:18px 0 6px;padding:0;list-style:none}
+.triptimes li{display:grid;grid-template-columns:minmax(76px,22%) 1fr;gap:14px;position:relative;line-height:1.6;padding:0 0 14px 16px;overflow-wrap:anywhere}
+.triptimes time{font-weight:650;color:#9a3b24;font-size:14px;font-variant-numeric:tabular-nums}
+.triptimes li:before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:#ad482e;border-radius:50%}
+.triptimes li:not(:last-child):after{content:"";position:absolute;left:3px;width:1px;top:18px;bottom:-7px;background:#dedfd6}
+.tripnote{padding:12px 14px;background:#f6f4ed;border-radius:10px;line-height:1.65;color:#394d44;font-size:14px}
+.tripsub{border-top:1px solid #e4e8df;padding:12px 0 10px;overflow-wrap:anywhere}
+.tripsub p{font-size:14px;line-height:1.65;color:#43554a;margin:4px 0}
+.tripsub .textbtn{text-align:left;padding:2px 0}
+.tripoptions{display:flex;gap:3px 14px;flex-wrap:wrap;color:#67766f;font-size:12px}
+.tripsection{margin-bottom:12px!important}
+.tripsection summary,.tripref>summary{cursor:pointer;font-weight:650;padding:8px 0}
+.tripref{margin-top:14px;border-top:1px solid #e4e8df;padding-top:8px}
+.triptools{font-size:13px;color:#5e6a61;line-height:1.6;margin:6px 0 10px}
+@media(max-width:470px){.triptimes li{grid-template-columns:76px 1fr;gap:8px}.triptimes time{font-size:13px}.tripstamp{font-size:11px}}
+/* The map, place sheet and booking tools reuse the original local photos. */
+:root{--ink:#193b35;--muted:#546861;--teal:#006956;--hot:#ae4324;--paper:#f7f6f1;--card:#fff;--line:#dfE4de}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;color:var(--ink);letter-spacing:.01em}
+html{scroll-padding-top:90px}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #148572;outline-offset:3px}
+.symbol{display:inline-block;vertical-align:-.23em;width:1.22em;height:1.22em;flex:none}
+.wrap{max-width:1250px;width:92%}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;height:78px;margin:0;padding:0;border:0}
+.brand{display:flex;align-items:center;gap:11px;font:700 24px/1.1 var(--serif);letter-spacing:.06em;color:#193e34;white-space:nowrap}
+.brand .mark{background:#aa4227;color:#fff;display:grid;place-items:center;flex:none;font-size:20px;font-weight:500;width:34px;height:36px;border-radius:9px 5px 8px 4px;border:2px solid #aa4227;box-shadow:inset 0 0 0 1px #f4d8bd}
+.brand small{display:block;margin-top:5px;font:500 11px/1.15 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted);letter-spacing:.09em}
+.nav{display:flex;gap:4px;position:static;background:transparent;box-shadow:none;padding:0}
+.nav button{display:flex;justify-content:center;align-items:center;gap:7px;white-space:nowrap;font-size:15px;padding:11px 18px;background:none;color:#53655e;border-radius:28px;font-weight:600}
+.nav button.active{background:#164e43;color:white}
+.top .slink{border:1px solid #d4dcd4;color:var(--ink);padding:9px 14px;background:white;border-radius:30px;flex:none}
+.chooseplan{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 2px}
+.switcher{display:flex;align-items:center;gap:4px;border-radius:16px;background:#e9ebe4;padding:4px;margin:0;width:min(510px,100%);flex:none}
+.switcher a{display:flex;gap:7px;justify-content:center;align-items:center;flex:1 1 0;min-width:0;text-align:center;padding:9px 7px;border:1px solid transparent;color:#53635e;box-shadow:none;border-radius:12px;text-decoration:none;background:transparent}
+.switcher a[aria-current=page]{background:white;border-color:#e0e4db;box-shadow:0 2px 6px #36493410;color:#005241}
+.switcher span{font-size:14px;font-weight:700}.switcher small{font-weight:500;font-size:12px;color:inherit}
+.switcher em{display:none}.chooseplan .faint{color:#62756d;font-size:12px;text-align:right}
+.strip{display:flex;position:sticky;top:0;gap:6px;background:var(--paper);padding:12px 0;z-index:8;overflow:auto;scrollbar-width:none}
+.strip button,.strip button.active{min-width:97px;flex:1;padding:9px 10px;border:1px solid #e2e5dd;text-align:left;border-radius:13px;background:#fff;font-size:14px;color:var(--ink);transition:background .15s}
+.strip button span{display:block;color:#667971;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.strip button b{margin-top:2px;font-size:15px;line-height:1.35;display:block;letter-spacing:.01em;white-space:nowrap}
+.strip button.active{background:#155646;border-color:#155646;color:white}
+.strip button.active span{color:#d4e9dd}
+.journeycover{position:relative;height:clamp(235px,24vw,320px);overflow:hidden;border-radius:24px;background:#174139;isolation:isolate;color:white}
+.journeycover>img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-2;object-position:50% 47%}
+.journeycover .shade{position:absolute;inset:0;background:linear-gradient(0deg,#092c28c4,transparent 84%),linear-gradient(90deg,#092a256e,transparent 80%);z-index:-1}
+.covertxt{position:absolute;bottom:26px;left:32px;right:25px;text-shadow:0 1px 5px #0004}
+.covertxt small{letter-spacing:.07em;font-size:14px;font-weight:600;color:#fff}
+.covertxt h1{font:700 clamp(35px,4.4vw,57px)/1.2 var(--serif);letter-spacing:.02em;margin:7px 0;color:white}
+.covertxt p{font-size:16px;line-height:1.45;margin:0;max-width:80%;color:#fff}
+.fotolabel{position:absolute;right:14px;top:14px;font-weight:550;font-size:11px;letter-spacing:.03em;background:#042a2399;backdrop-filter:blur(7px);padding:6px 10px;color:white;border-radius:20px}
+.meetbar,.innrow,.diningnote,.nextday{display:flex;align-items:center;gap:15px}
+.meetbar{background:#f4e9d9;border-radius:15px;margin:13px 0 18px;padding:14px 20px;color:#763a23}
+.meetbar>.symbol{width:27px;height:27px}
+.meetbar div{flex:none;display:flex;align-items:center;gap:12px}
+.meetbar strong{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+.meetbar small{font-weight:650;font-size:13px}.meetbar>b{font-size:16px;line-height:1.45;flex:1;border-left:1px solid #d7bda6;padding-left:15px;overflow-wrap:anywhere}
+.meetbar button{width:36px;height:36px;flex:none;display:grid;place-items:center;background:#fffcf4;border-radius:50%}
+.meetbar button .symbol{width:21px;height:21px}
+.visbar,.nightmini{display:none}
+.newcols{grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:22px;align-items:start}.newcols .pin{top:96px}
+.card,.menuprofile{box-shadow:0 4px 18px #233e3004;border:1px solid var(--line);border-radius:20px;background:#fff}
+.mapcaption{display:block;color:#607169;font-size:13px;margin:11px 7px}
+.innrow,.placecard{width:100%;border-radius:14px;text-align:left}
+.innrow{padding:14px 16px;gap:13px;background:#eaf0e9;margin-top:12px;color:#174a3b}
+.innrow .symbol{width:22px;height:22px}.innrow .symbol:last-child{width:17px}
+.innrow>span,.placecard>span{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.innrow b,.placecard b{font-size:14px;line-height:1.5}.innrow small,.placecard small{color:#526960;font-size:12px}
+.newcols .itin{padding:24px 26px}
+.storyhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.storyhead h2,.journalheading h1{font-family:var(--serif);font-size:26px;line-height:1.35;font-weight:700;margin:0;color:var(--ink)}
+.storyhead>span{color:#51645a;font-size:13px}
+.step{display:grid;grid-template-columns:86px minmax(0,1fr);gap:0 13px;position:relative;padding-bottom:23px}
+.step time{color:#0c5e4a;font-weight:680;line-height:1.44;font-size:16px;font-variant-numeric:tabular-nums;word-break:normal}
+.steptxt{min-width:0;position:relative;padding-left:8px}
+.steptxt:before{content:"";position:absolute;width:1px;top:12px;bottom:-35px;left:-9px;background:#d3e2d8}
+.steptxt:after{content:"";position:absolute;left:-13px;top:6px;border-radius:50%;width:8px;height:8px;border:1px solid white;outline:1px solid #32806c;background:white}
+.step:has(.mealbox) .steptxt:before,.step:last-of-type .steptxt:before{display:none}
+.step.meet .steptxt:after{background:#b94f2d;outline-color:#b94f2d}
+.step.meet time{color:#a03e1d}
+.step h3{font-size:17px;line-height:1.45;margin:0;font-weight:660;color:var(--ink)}
+.steptxt>p,.mealwhy,.mealcall,.moretext p,.dishcopy .reason{margin:5px 0 0;line-height:1.65;color:#526860;font-size:14px}
+.miniPlaces{display:grid;gap:8px;margin:9px 0 0}
+.placecard{display:flex;align-items:center;gap:11px;background:#f6f7f3;overflow:hidden;padding-right:12px}
+.placecard img{width:90px;height:65px;object-fit:cover}.placecard .symbol{color:#4b725e}
+.microaction,.quicktools button{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--teal);font-size:13px;font-weight:650;background:transparent}
+.microaction{background:#eaf3ed;padding:10px 13px;border-radius:12px;margin-top:10px}
+.livefood.mealbox{grid-column:1/-1;margin:13px 0 3px;padding:15px;background:#fbfaf6;border:1px solid #e7e4d7;border-radius:16px;scroll-margin-top:94px}
+.mealcap,.dmeta,.phonebar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mealcap{margin-bottom:10px}.mealcap b{font-size:15px}.mealcap span{color:#6f6956;font-size:12px}.mealcall{margin:0 0 12px}
+.dishrow{display:flex;width:100%;text-align:left;align-items:center;gap:14px;padding:9px 0;line-height:1.44;background:transparent}
+.dishrow>img{width:110px;height:102px;object-fit:cover;flex:none;border-radius:12px}
+.dishbody{flex:1;display:block;min-width:0}.dishrow b{display:block;font-size:17px;color:#16362f;margin:2px 0}
+.dmeta{color:#a64121;font-size:12px;font-weight:560;flex-wrap:wrap}.dmeta em{font-style:normal;font-weight:700;font-size:14px;color:#93411e}
+.dbranch{display:block;color:#5b6b64;font-size:12px;margin:3px 0 6px}
+.roomhint,.dtag{background:#e4eee5;color:#215645;padding:4px 7px;font-size:12px;line-height:1.4;border-radius:6px;display:inline-block}
+.dishrow+.dishrow{border-top:1px solid #e3e4dd}
+.mealwhy{font-size:14px;margin:0 0 9px}.optionsrow summary,.moretext summary,.freshlist summary{color:#105e4e;font-size:14px;font-weight:610;cursor:pointer;padding:10px 0}
+.optionsrow{border-top:1px solid #e3e3d9;margin-top:9px}
+.quicktools{display:flex;gap:20px}.quicktools button{padding:7px 0}.quicktools button+button{color:#62706a}
+.moretext summary{font-weight:500;font-size:13px;padding-bottom:3px}
+.nextday{background:#145b49;color:white;justify-content:center;text-align:center;width:100%;padding:13px;border-radius:12px;font-size:15px;font-weight:600}
+.journalheading{margin:28px 0 18px}
+.journalheading small{display:block;font-size:12px;color:#5b6c63;margin-bottom:4px}
+.journalheading h1{font-size:32px}
+.filtergroup{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:8;background:var(--paper);padding:10px 0}
+.filtergroup button,.slotlinks button{font-size:14px;color:var(--teal);white-space:nowrap;padding:8px 15px;border:1px solid #d4dfd6;border-radius:22px;background:#fff}
+.filtergroup button[aria-pressed=true]{background:#155646;color:white;border-color:#155646}
+.diningnote{justify-content:space-between;flex-wrap:wrap;padding:17px 20px;border-radius:15px;background:#ebece2;margin:6px 0 18px}
+.diningnote b{font-size:16px}.diningnote p{font-size:13px;color:#4a5e50;line-height:1.62;margin:4px 0}
+.diningnote .btn{background:white;display:inline-flex;gap:6px;align-items:center}
+.profilegrid,.snackgrid,.staygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.menuprofile{overflow:hidden;display:flex;flex-direction:column}
+.plate{display:block;position:relative;width:100%}
+.plate img,.hcard img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;transition:filter .15s}
+.plate:hover img,.dishrow:hover img,.placecard:hover img{filter:brightness(.91)}
+.plate span{position:absolute;bottom:10px;left:13px;font-size:12px;background:#0c2f28cb;color:#fff;padding:4px 10px;border-radius:8px;backdrop-filter:blur(5px)}
+.dishcopy{padding:16px 17px 6px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.dishcopy .row{display:flex;justify-content:space-between;width:100%;align-items:baseline}
+.dishtitle{font:700 20px/1.4 var(--serif);text-align:left}
+.dishcopy .row strong{color:#a44126;font-size:17px;white-space:nowrap}.dishcopy small{font-size:12px;font-weight:400}
+.branchline{font-size:13px;color:#5b6a62;margin:4px 0 9px}
+.dishcopy .reason{margin:8px 0 10px;flex:1}
+.slotlinks{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.slotlinks button{font-size:12px;background:#f4f8f4;border:1px solid #e2e9df;padding:6px 9px}
+.phonebar{width:100%;border-top:1px solid #e3e8e3;padding:3px 0 0;flex-wrap:wrap;gap:0}
+.phonebar>*{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;color:var(--teal);padding:10px 0;text-decoration:none}
+.snackgrid .placecard,.hcard{background:#fff;border:1px solid var(--line)}
+.shead{margin:28px 0 14px}.staygrid{margin-top:16px}
+.hcard{border-radius:13px;overflow:hidden}.hcard>button{width:100%}.hcard>div{padding:14px}
+.hcard p{color:#546860;margin:6px 0;font-size:14px}.hcard h3{margin:4px 0}
+.hcard .textbtn{text-align:left}.hcard h3 .textbtn{font-size:17px}
+.currentroute p{font-size:14px;color:#4e5f57;line-height:1.75}
+.sourceband{margin:8px 0}.textbtn{display:inline-flex;align-items:center;gap:4px}
+.foot details{overflow-wrap:anywhere}
+@media(max-width:1050px){
+ .wrap{width:95%}.newcols{gap:13px;grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+ .profilegrid,.snackgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav button{padding:10px 12px;gap:5px}.newcols .itin{padding:20px 18px}
+ .top{gap:10px}.strip button{min-width:90px;padding:8px 10px}
+}
+@media(max-width:850px){
+ .wrap{width:94%;max-width:704px}
+ .top{position:static;height:67px;padding-top:0;border:0;display:flex;justify-content:space-between}
+ .brand{font-size:22px;display:flex;align-items:center;gap:9px}
+ .brand div{text-align:left}.brand small{display:block;margin-top:3px;font:500 10px/1.32 -apple-system,sans-serif}
+ .brand .mark{width:30px;height:33px;font-size:17px;display:grid}
+ .top .slink{margin-left:auto;font-size:13px;display:flex;gap:6px;padding:8px 13px}
+ .top .slink svg{width:15px;height:15px}
+ .chooseplan{display:block}.chooseplan .faint{display:none}
+ .switcher{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px}
+ .switcher a{padding:8px 2px;gap:6px;align-items:baseline;font-size:13px;border-radius:11px}
+ .switcher a span{font-size:14px}.switcher a small{font-size:12px}
+ .nav{position:fixed;top:auto;bottom:0;left:0;right:0;z-index:25;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#fffffff5;padding:6px max(10px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));border-top:1px solid #dfe5df;box-shadow:0 -4px 20px #103e3308;backdrop-filter:blur(15px)}
+ .nav button,.nav button.active{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px 5px;color:#5f7069;line-height:1.2;font-size:12px;background:transparent;border-radius:12px}
+ .nav button.active{background:#ebf3ed;color:#075947;font-weight:680}
+ .nav button .symbol{height:21px;width:21px}
+ .foot{padding-bottom:calc(75px + env(safe-area-inset-bottom))}#toast{bottom:calc(87px + env(safe-area-inset-bottom))}
+ .strip{margin:0 -3.2%;padding:10px 3.2%;gap:6px;scroll-snap-type:x proximity}
+ .strip button,.strip button.active{min-width:89px;scroll-snap-align:center;border-radius:12px;padding:7px 9px}
+ .strip button span{font-size:11px}.strip button b{font-size:14px}
+ .journeycover{height:clamp(165px,45vw,245px);border-radius:18px}
+ .covertxt{bottom:15px;left:17px;right:14px}
+ .covertxt small{font-size:12px}.covertxt h1{font-size:clamp(29px,8vw,38px);margin:5px 0}
+ .covertxt p{font-size:13px;max-width:100%;line-height:1.42;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .fotolabel{top:11px;right:11px;padding:4px 9px}
+ .meetbar{padding:11px 13px;margin:10px 0;gap:12px;border-radius:14px}
+ .meetbar>.symbol{display:none}.meetbar div{flex-direction:column;align-items:flex-start;gap:1px}
+ .meetbar small{font-size:11px}.meetbar strong{font-size:18px}.meetbar>b{font-size:14px;padding-left:12px;font-weight:610}
+ .visbar{display:flex;gap:17px}.visbar button{display:flex;align-items:center;gap:6px;justify-content:center;color:#586961;padding:9px 4px;font-weight:600;border-bottom:2px solid transparent;font-size:15px;min-width:66px}
+ .visbar button[aria-pressed=true]{color:#0a644d;border-color:currentColor}
+ .newcols{margin-top:10px;display:block}.newcols .pin{display:none;position:static}
+ .newcols.mapping .pin,.nightmini{display:block}.newcols.mapping .itin{display:none}
+ .newcols .itin{border-radius:17px;padding:18px 15px 15px}
+ .storyhead{margin-bottom:12px}.storyhead h2{font-size:22px}
+ .nightmini .innrow{margin:0 0 19px;padding:10px 12px;gap:10px}
+ .innrow b{font-size:13px}.innrow small{font-size:11px}
+ .innrow .symbol{width:18px;height:18px}
+ .step{grid-template-columns:64px minmax(0,1fr);gap:0 11px;padding-bottom:20px}
+ .step time{font-size:14px;overflow-wrap:anywhere}
+ .step h3{font-size:16px}.steptxt{padding-left:6px}
+ .steptxt>p{font-size:14px;line-height:1.6}
+ .mealbox.livefood{padding:12px 13px}.mealwhy{font-size:13px}.dishrow>img{width:84px;height:90px}
+ .dishrow{gap:10px}.dishrow>.symbol{display:none}.dishrow b{font-size:16px}
+ .journalheading{margin:21px 0 6px}.journalheading h1{font-size:26px}
+ .diningnote{padding:14px 15px;gap:8px}.diningnote .btn{padding:8px 12px;font-size:13px}
+ .filtergroup{margin:0 -3.1%;padding:10px 3.1%;gap:6px}
+ .filtergroup button{font-size:13px;padding:7px 13px}
+ .staygrid{grid-template-columns:1fr;gap:10px}
+ .hcard{display:grid;grid-template-columns:29% 1fr;align-items:stretch}
+ .hcard img{height:100%;width:100%;object-fit:cover;aspect-ratio:auto}
+ .hcard>div{padding:10px 12px}.hcard h3 .textbtn{font-size:15px}.hcard p{font-size:13px}
+ .details{padding:16px}.popup{width:96%;max-height:92dvh}
+ .map{height:min(56dvh,460px)}.planTab{padding:17px 15px}
+}
+@media(max-width:600px){
+ .profilegrid,.snackgrid{grid-template-columns:1fr;gap:13px}
+ .plate img{aspect-ratio:2.3/1}.placecard img{width:75px;height:60px}
+ .plate span{font-size:12px}.dishcopy{padding:15px 15px 5px}
+ .profilegrid .reason{font-size:14px}.dishcopy .row strong{font-size:17px}
+}
+@media(max-width:370px){.switcher a span{font-size:13px}.switcher a small{font-size:10px}.step{grid-template-columns:51px minmax(0,1fr)}.meetbar>b{font-size:13px}.step time{font-size:13px}.dishrow img{width:73px}.step h3{font-size:15px}}
+@media print{.nav,.switcher,.top,.appshare,.wrap{display:none!important}.tripstamp{margin:0}.paperday p{margin:3px 0}}
+.copybrief,.entrylinks a{display:inline-flex;align-items:center;gap:6px;background:#ebf2ec;padding:9px 11px;border-radius:11px;color:#0d5a47;text-decoration:none;font-size:13px;font-weight:650}
+.entrylinks{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 13px}
+.entrylinks a{font-size:14px;padding:10px 11px}
+.entrylinks a:last-child{background:var(--teal);color:white}
+.howtocall{margin:20px 0 0;padding:18px;border-radius:18px;background:#ebf0e9;font-size:14px;color:#3a5447}
+.howtocall h3{margin-top:0;font-weight:650;color:#143e32}
+.howtocall p{margin:7px 0;line-height:1.6}
+.steptxt>p:empty{display:none}
+@media(max-width:850px){.top .brand small{display:block}.top .brand{line-height:1.15}
+ .copybrief{padding:7px 9px;font-size:12px}.entrylinks a{font-size:13px}
+ .top .brand>div{display:block;text-align:left}.top .brand>div small{display:block;margin:4px 0 0}
+ .newcols .itin .storyhead{gap:6px}
+}
 </style></head>
-<body><div class="wrap"><header class="top"><button class="brand" onclick="go('day',0)"><span class="mark">南</span>岭南过年 <small>2027 · 三城同行</small></button><nav class="nav" id="nav"></nav><button class="slink" data-share aria-label="分享当前页面"><svg width="18" height="20" viewBox="0 0 20 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M6 8H2v11h16V8h-4M10 13V1.5M5 6l5-5 5 5"/></svg>分享</button></header><div class="switcher" aria-label="出发方案"><a href="./"><em></em><span>初三出发</span><small>2.08 – 15 · 8 天 7 晚</small></a><a href="./seven.html" aria-current="page"><em></em><span>初四出发</span><small>2.09 – 15 · 7 天 6 晚</small></a></div>
-<main id="page"><noscript>请在手机浏览器中启用 JavaScript 查看行程。</noscript></main><div class="appshare"><p>链接可直接打开。选店和分组只保存在本机，不会同步给其他人。</p><button class="slink" data-share aria-label="分享当前页面"><svg width="18" height="20" viewBox="0 0 20 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M6 8H2v11h16V8h-4M10 13V1.5M5 6l5-5 5 5"/></svg>分享本页</button></div>
+<body><div class="wrap"><header class="top"><button class="brand" onclick="go('day',0)"><span class="mark">南</span><div>岭南过年<small>潮州　汕头　深圳</small></div></button><nav class="nav" id="nav"></nav><button class="slink" data-share aria-label="分享当前页面"><svg width="18" height="20" viewBox="0 0 20 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M6 8H2v11h16V8h-4M10 13V1.5M5 6l5-5 5 5"/></svg>分享</button></header><div class="chooseplan"><div class="switcher" aria-label="出发方案"><a href="./"><span>初三出发</span><small>8 天 7 晚</small></a><a href="./seven.html" aria-current="page"><span>初四出发</span><small>7 天 6 晚</small></a></div><div class="faint">2027 春节　·　17 人同行<br>更新于 2027-01-01 13:51（北京）</div></div>
+<main id="page"><noscript>请在手机浏览器中启用 JavaScript 查看行程。</noscript></main><div class="appshare"><p>更新于 2027-01-01 13:51（北京）<br>链接可直接打开。全团行程按发布版本更新。个人选店和分组只保存在本机。</p><button class="slink" data-share aria-label="分享当前页面"><svg width="18" height="20" viewBox="0 0 20 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M6 8H2v11h16V8h-4M10 13V1.5M5 6l5-5 5 5"/></svg>分享本页</button></div>
 <footer class="foot"><details><summary>资料、使用说明与照片来源</summary>
 <p>行程按 2027 年正月初四至初十拟定。酒店、航班、包车、餐厅均为备选，未代订。家庭分桌按 8＋9 人，幼儿也计一个座位。选店与核实状态仅在当前浏览器尽力保存。切换设备前可在订餐清单复制文字或打印。页面不会向餐厅发送内容。</p>
 <p>餐厅分店、图片、常规人均和点位取自携程与高德的分店页面，照片由相应商户或用户提供，供同行人规划参考，点击每家店的资料链接查看原始图集。门店图集可能包含菜品、门头和环境，不能证明节日菜单或席位。照片已缩小并转换为 WebP，景点照片点详情看原作与许可，Wikimedia Commons 照片保留原许可。住宿照片来自携程和凯宾斯基。小红书仅用作选店线索。</p>
@@ -33,7 +251,74 @@ select{appearance:none;padding-right:26px!important;background-image:linear-grad
 <p>新增聚餐参考来自各店携程资料与评价，以及 <a href="https://www.czcityofgastronomy.com/detail/1019" target="_blank" rel="noopener">中国潮州美食网的吴祥记记录</a>。龙福海鲜楼、润园四季海岸城及欢乐海岸两店、Phase 咖啡使用高德对应分店的菜品实拍。半日路线的小店和景点均可点图查看原始来源。时间、步行里程与分食预算供规划使用。航班取自 2027 年 1 月 1 日携程查询，点击航班住宿页的日期链接可重查。分组选项、拟选航班及订餐进度分版本保存在浏览器内。</p></details></footer></div>
 <dialog id="pop" class="popup"></dialog><dialog id="light"></dialog><div id="toast" role="status"></div><div id="print" class="printview"></div>
 <script>
+const itinerary={"days":[{"date":"2027-02-09","events":[["08:15","中国国航 CA8353 杭州萧山 T4 → 揭阳潮汕。09:55 抵达（携程 1 月 1 日成人经济舱参考 ¥1,047 起，票价仅供参考，未确认 17 人余票、未订）。"],["09:55","揭阳潮汕机场落地、取行李"],["11:30","酒店寄存行李、午餐。9 间房只住 1 晚；午餐见下方备选，能否提前入住待确认。"],["13:00","开元寺。晚飞抵就删减这一站，直接牌坊街。"],["14:00","牌坊街漫步 + 小组半日备选。小组 4 条任选；不参加的回酒店午休。"],["15:55","广济门西岸集合、看广济桥"],["18:00","晚餐：潮州菜。见下方正餐备选（可多选比较）。"]],"meals":[["午餐 · 到店后","11:30","09:55 落地揭阳，寄存行李后吃；晚飞抵就简餐，保下午古城与小组线。",["府城小食馆·金龙宾馆店","枫春海鲜大排档·枫春路店","韩上楼·凤凰洲总店","吴祥记潮州菜·兴宁巷店","后巷居潮州私房菜·温贡斋店"]],["晚餐 · 潮州菜","18:00","新增备选香得乐、欢宴按需询；人均平日携程参考，两桌、同厅、春节营业与低消待电话确认，未订。",["韩上楼·凤凰洲总店","潮膳楼·古城东门街","枫春海鲜大排档·枫春路店","吴祥记潮州菜·兴宁巷店","后巷居潮州私房菜·温贡斋店","香得乐酒家·古城店","欢宴潮州菜馆·西荣路店"]]],"note":"住：潮州古城戴斯精选温德姆酒店(潮州西湖店)。早班机进潮州，古城精华压缩在一天","title":"杭州 → 潮州"},{"date":"2027-02-10","events":[["08:30","酒店早餐、退房寄存行李"],["09:30","潮州西湖公园散步。推车友好，湖边平路为主；累了随时回酒店。"],["11:30","午餐（见下方备选）、回酒店取行李"],["13:00","包车去汕头（车程待核实）。大巴/多车分车与落客点待确认，午休在车上或到店后补。"],["15:00","汕头君华海逸入住、午休。9 间房；车库/落客入口待核实。"],["18:00","晚餐：牛肉火锅。见下方正餐备选（可多选比较）。"]],"meals":[["午餐 · 潮州（换城前）","11:30","西湖散步后吃，13:00 包车去汕头。新增备选香得乐先询两桌。",["莲华素食府·开元广场","府城小食馆·金龙宾馆店","阿彬牛肉火锅·广济桥店","香得乐酒家·古城店"]],["晚餐 · 汕头牛肉火锅","18:00","牛肉火锅排队久就转新增备选采悦轩（晚市大桌）；人均平日携程参考，两桌、同厅、春节营业与低消待电话确认，未订。",["八合里潮汕鲜牛肉火锅·八合里总店","杏花吴记牛肉火锅·新荷花园店","鸿桃轩中餐厅·君华海逸二楼","龙福海鲜楼·练江路店","福晋轩酒家·荣兴广场店","采悦轩中餐厅·汕头龙光喜来登二楼"]]],"note":"住：汕头君华海逸酒店。西湖散步后换城去汕头，晚上牛肉火锅","title":"潮州 → 汕头"},{"date":"2027-02-11","events":[["09:00","小公园中山纪念亭、骑楼街区。上午人相对少；推车走骑楼下平路，台阶处绕行。"],["11:30","午餐（见下方备选）、回酒店午休。主队午休为硬约束，小组活动不压缩午休。"],["14:30","小组半日备选（2–5 人，自愿）。下方 4 条任选加入；不参加的在酒店休息。"],["16:50","小组回君华海逸集合。16:50 前回酒店，洗漱换衣再去晚餐。"],["18:00","晚餐：传统潮菜宴。见下方正餐备选（可多选比较）。"]],"meals":[["午餐 · 小公园后","11:30","吃完回酒店午休，主队午休不压缩。",["北国饭店·小公园店","福合埕牛肉丸·福平路店","鸿桃轩中餐厅·君华海逸二楼"]],["晚餐 · 传统潮菜宴","18:00","全团大餐不与换城赶车同日；春节菜单、低消、订金退改待确认。新增备选采悦轩、东海酒家（高预算）按需询。",["鸿桃轩中餐厅·君华海逸二楼","建业酒家·恒晖大厦店","苏南勤记卤鹅·百花路店","龙福海鲜楼·练江路店","福晋轩酒家·荣兴广场店","采悦轩中餐厅·汕头龙光喜来登二楼","东海酒家·长平东路店"]]],"note":"住：汕头君华海逸酒店。小公园骑楼老城，下午小组自选，晚上潮菜宴","title":"汕头"},{"date":"2027-02-12","events":[["08:30","酒店早餐、退房"],["09:30","大巴出发：君华海逸 → 深圳凯宾斯基。包车待确认：车型座位、行李仓、司机工时、春节价。"],["12:30","沿途服务区休息、用餐（默认不进汕尾城）。汕尾三家只作下高速备用，见下方转场备选；预留老人孩子如厕与活动时间，不赶路。"],["16:30","抵达深圳凯宾斯基、入住休息。9 间房连住 3 晚；落客/车库入口待核实。"],["18:00","晚餐：后海粤菜。见下方正餐备选，选离酒店近的。"]],"meals":[["午餐 · 汕尾转场备用","12:30","不默认进城：默认服务区休息用餐；只有司机确认下高速顺路、时间够且两桌能落座时才考虑下面三家。",["海珍迎囍皇宫·明珠广场店","友谊大酒楼·汕尾大道店","海鲜人家大排档·二马路店"]],["晚餐 · 深圳后海","18:00","长途日选离酒店近的，吃完早休息。海岸城店与欢乐海岸店是两家分店，别混。",["海涛中餐厅·深圳凯宾斯基四楼","润园四季椰子鸡·南山海岸城店","蔡澜点心·粤菜·南山海岸城店","锦堂春想·深圳湾首店","春满园·粤海大厦店"]]],"note":"住：深圳凯宾斯基酒店。一辆大巴酒店直达酒店，沿途休息用餐","title":"汕头 → 深圳"},{"date":"2027-02-13","events":[["09:00","后海早茶（小组自选）。周六早茶排队风险高；全团正餐看下方午餐备选。"],["10:30","深圳湾公园散步。海边平路推车友好；日晒大时缩短，回酒店午休。"],["11:30","午餐（见下方备选）、回酒店午休"],["14:30","小组半日备选（2–5 人，自愿）。华侨城创意园一条线，见下方。"],["16:20","欢乐海岸集合。小组与主队在此会合，湖边散步看晚霞。"],["18:00","晚餐：粤菜。见下方正餐备选（可多选比较）。"]],"meals":[["午餐 · 后海早茶/午市","11:30","深圳湾散步后吃，吃完回酒店午休。",["点都德·海岸城店","蔡澜点心·粤菜·南山海岸城店","海涛中餐厅·深圳凯宾斯基四楼","春满园·粤海大厦店","锦堂春想·深圳湾首店"]],["晚餐 · 欢乐海岸一带","18:00","16:20 欢乐海岸集合后就近吃。新增备选万丽轩（58楼，大厅有包间）。",["夏宫·深圳南山香格里拉四楼","春满园·蓝楹湾店","润园四季椰子鸡·欢乐海岸店","万丽轩中餐厅·深圳湾万丽酒店58楼"]]],"note":"住：深圳凯宾斯基酒店。后海早茶、深圳湾散步，傍晚欢乐海岸","title":"深圳"},{"date":"2027-02-14","events":[["09:30","深圳湾人才公园。草坪与海边步道，孩子放电、老人散步。"],["12:00","午餐（见下方备选）、回酒店午休"],["14:00","小组半日备选（2–5 人，自愿）。蛇口 3 条线任选，见下方。"],["16:10","明华轮集合。全团在海上世界明华轮前会合拍照、散步。"],["18:00","晚餐：粤菜。16:10 明华轮集合后在蛇口就近吃，见下方正餐备选。"]],"meals":[["午餐 · 后海/深圳湾","12:00","人才公园后吃，吃完回酒店午休。云璟为唯一高预算升级选项（2026米其林二星），两桌不确定，先电话确认。",["润园四季椰子鸡·南山海岸城店","观海·南山深湾店","点都德·海岸城店","锦堂春想·深圳湾首店","荣粤酒家·科兴科学园店","春满园·粤海大厦店","云璟·深圳鹏瑞莱佛士酒店70楼"]],["晚餐 · 蛇口海上世界","18:00","16:10 明华轮集合后就近吃，不再折返后海。",["南海小厨·蛇口渔歌·海上世界店","船说茶点粤菜·海上世界店","渔民食堂·蛇口码头店"]]],"note":"住：深圳凯宾斯基酒店。人才公园上午，蛇口小组线，16:10 明华轮集合","title":"深圳"},{"date":"2027-02-15","events":[["09:00","酒店早餐、收拾行李"],["11:00","午餐（酒店附近，见下方备选）。12:30 前回酒店，12:50 大堂集合。"],["12:50","大堂集合、退房。17 人行李先下楼清点。"],["13:10","离店去深圳宝安机场。按 70 分钟车程 + 30 分钟机动反推。"],["14:50","抵达机场（起飞前 3 小时）。长龙 GJ8966 17:50 起飞，参考价见航班区。"],["17:50","长龙 GJ8966 深圳 → 杭州。20:00 抵达杭州（携程 1 月 1 日成人单程参考 ¥993，票价仅供参考，未确认 17 人余票、未订）。"]],"meals":[["午餐 · 酒店附近","11:00","12:50 大堂集合去机场，只选酒店内或步行可达，12:30 前回酒店。",["蔡澜点心·粤菜·南山海岸城店","点都德·海岸城店","海涛中餐厅·深圳凯宾斯基四楼"]]],"note":"住：深圳凯宾斯基酒店。睡到自然醒，12:50 大堂集合去机场","title":"深圳 → 杭州"}],"flights":[["B","中国国航 CA8353","08:15","09:55","杭州萧山 T4 → 揭阳潮汕","¥1,047 起，携程 1 月 1 日成人经济舱参考；票价仅供参考，未确认 17 人余票、未订"],["R","长龙 GJ8966","17:50","20:00","深圳 → 杭州","¥993，携程 1 月 1 日成人单程参考；票价仅供参考，未确认 17 人余票、未订"]],"hotels":[["潮州","潮州古城戴斯精选温德姆酒店(潮州西湖店)","凤新街道新洋路418号宝妮大厦一层","方案 A 住 2 晚，方案 B 住 1 晚；西湖店，9 间；房型/加床/连住待确认。车库/落客入口待核实"],["汕头","汕头君华海逸酒店","金砂东路97号","方案 A 住 2 晚，方案 B 住 2 晚；金砂东路，9 间；房型/加床待确认。车库/落客入口待核实"],["深圳","深圳凯宾斯基酒店","海德三道13号","方案 A 住 3 晚，方案 B 住 3 晚；后海海德三道，9 间连住；房型/加床待确认。车库/落客入口待核实"]],"id":"B","initial":[[true,true],[true,true],[true,true],[true,true],[true,true],[true,true],[true]],"places":[["府城小食馆·金龙宾馆店","潮州 环城南路金龙宾馆首层（近南门市场）","潮州·正餐。到得早再吃。笋粿、蒸排骨和鲜虾肠粉分两轮上，给孩子先留一碗粥。 人均约 ¥64（资料页参考，春节营业与价格待确认），常规时间 07:00-14:00 17:00-20:00。"],["韩上楼·凤凰洲总店","潮州 凤洲西路凤凰洲公园旁（近韩江大桥）","潮州·正餐。先问晚市烧鹅和热菜，可加一份热汤。红米肠、虾饺是早茶思路，晚市要另问。 人均约 ¥105（资料页参考，春节营业与价格待确认），常规时间 08:00-14:00 17:00-21:00。"],["枫春海鲜大排档·枫春路店","潮州 枫春路与彩虹东路交界处","潮州·正餐。私房豆腐煲、卤水拼盘、白灼虾。石斑先报价再称重，清蒸后分出无刺小份。 人均约 ¥103（资料页参考，春节营业与价格待确认），常规时间 11:00-14:00 17:00-21:00。"],["潮膳楼·古城东门街","潮州 东门街22号（位于古城中心,距离广济桥开元寺200米）","潮州·正餐。吃热的卤鹅、酸菜炒牛肉和砂锅粥，跳过生腌。确认粥底和配料是否含海鲜。 人均约 ¥79（资料页参考，春节营业与价格待确认），常规时间 10:30-14:00 16:30-21:00。"],["莲华素食府·开元广场","潮州 开元路开元广场内","潮州·正餐。三菇汤、罗汉煲和菜脯粿条。请厨房少盐，糕烧番薯芋头分小份尝。 人均约 ¥50（资料页参考，春节营业与价格待确认），常规时间 11:00-14:00 17:00-20:00。"],["阿彬牛肉火锅·广济桥店","潮州 太平街道东门街32-34号","潮州·正餐。牛肉饺、嫩肉和蔬菜，另请厨房做一碗全熟粿条。选这家后，晚上改吃鸿桃轩，避免连吃两餐火锅。 人均约 ¥80（资料页参考，春节营业与价格待确认），常规时间 11:00-21:00。"],["千潮宴潮州菜·新洋路总店","潮州 新洋路民主大厦1-2层9-14号","潮州·正餐。家乡炒鱼面、手工鲍汁豆腐、芥兰炒牛肉和热卤水拼盘，补清汤、白饭。请把牛肉炒熟，幼儿另盛小份，生腌不点。 人均约 ¥102（资料页参考，春节营业与价格待确认），常规时间 11:30-14:00 17:30-20:30。"],["载阳家·潮州菜·义安路铁巷","潮州 义安路铁巷15号（己略黄公祠进入50米）","潮州·正餐。先按两桌报预算，请厨房配清蒸鱼、热汤、时蔬和主食。龙虾先核价，冷盘换热菜，甜品问芋泥能否做小份。 人均约 ¥161（资料页参考，春节营业与价格待确认），常规时间 10:30-13:30 16:30-19:30。"],["吴祥记潮州菜·兴宁巷店","潮州 太平路兴宁巷中段","潮州·正餐。先问茶香虾、卤水拼盘、清蒸鱼和芋头红薯。两桌都先上热汤和白饭，再加少量潮州粿品。 人均约 ¥99（资料页参考，春节营业与价格待确认），常规时间 10:00-15:00 16:00-20:30。"],["后巷居潮州私房菜·温贡斋店","潮州 分司后巷16号","潮州·正餐。油柑土鸡汤、热卤鹅、煎排骨、护国菜羹、时蔬。桌上先上两碗清淡汤，海鲜先确认价格。 人均约 ¥102（资料页参考，春节营业与价格待确认），常规时间 11:00-14:00 17:30-20:00。"],["Titalk cafe 踢桃咖啡（古城店）","潮州 灶巷19号","潮州·小吃咖啡。灶巷内的咖啡小店，斑斓拿铁或冰淇淋咖啡挑一样。喝完沿老巷往北走。 人均约 ¥27（资料页参考，春节营业与价格待确认），常规时间 09:30-22:00。"],["载阳茶馆（牌坊街店）","潮州 太平街道义安路英聚巷6号(竹木门)","潮州·小吃咖啡。坐下来喝一泡工夫茶。先问茶位、起订人数及是否有演出费。和载阳家私房菜是不同门店。 人均约 ¥74（资料页参考，春节营业与价格待确认），常规时间 10:00-23:00。"],["开元上西平咸水粿（开元店）","潮州 开元路与上西平路交叉口驻影摄像馆旁（顺丰茶庄对面）","潮州·小吃咖啡。先分一份菜脯咸水粿，刚蒸的等凉一点再吃。 人均约 ¥10（资料页参考，春节营业与价格待确认），常规时间 11:00-23:00。"],["六伯正宗糖葱薄饼","潮州 太平街道西马路210号店","潮州·小吃咖啡。买一份现包的糖葱薄饼，趁脆分享。对花生或芝麻过敏先核实。 人均约 ¥6（资料页参考，春节营业与价格待确认），常规时间 09:00-20:00。"],["胡荣泉（太平路）","潮州 太平街道太平路183-185号(即状元牌坊旁边)","潮州·小吃咖啡。春饼和一碗热鸭母捻可分着尝，若队伍长就只打包一份饼。 人均约 ¥19（资料页参考，春节营业与价格待确认），常规时间 11:00-20:00。"],["八合里潮汕鲜牛肉火锅·八合里总店","汕头 广东省汕头市金平区黄岗路坪东5座01号房","汕头·正餐。先上熟粿条、蔬菜，吊龙和嫩肉分批下。给有特殊餐食需要的客人的一份请后厨单独煮熟。 人均约 ¥90（资料页参考，春节营业与价格待确认），常规时间 09:30-23:30。"],["杏花吴记牛肉火锅·新荷花园店","汕头 金砂西路新荷花园A栋1层临街商铺","汕头·正餐。牛肉粿条、五花趾、牛肉丸。圆丸给幼儿切小再吃，餐椅放在远离锅和过道的一侧。 人均约 ¥106（资料页参考，春节营业与价格待确认），常规时间 09:30-21:30。"],["鸿桃轩中餐厅·君华海逸二楼","汕头 金砂东路97号君华大酒店2楼(机场快线和动车快线东2线始发站斜对面)","汕头·正餐。护国菜羹、沉香菌鸡汤、红葱鲍汁芋头、清蒸鱼。给两桌都配热菜和主食，不需要点两份昂贵海味。 人均约 ¥82（资料页参考，春节营业与价格待确认），常规时间 08:00-14:00 17:30-21:30。"],["北国饭店·小公园店","汕头 小公园街道跃进路26号1-2层（汕头市人民政府南门西行50米）","汕头·正餐。百合玉米虾仁煲、铁板牛肉、锅贴和时蔬。孩子先吃主食，鱼类由大人分好再上小碗。 人均约 ¥75（资料页参考，春节营业与价格待确认），常规时间 11:00-13:30 16:30-20:30。"],["福合埕牛肉丸·福平路店","汕头 小公园街道福平路福合综合大楼87-89号","汕头·正餐。若前晚没吃牛肉，可以在这里补上。先问是否能点熟食汤粉，配一份熟牛肉和青菜。 人均约 ¥80（资料页参考，春节营业与价格待确认），常规时间 10:30-次日01:00。"],["建业酒家·恒晖大厦店","汕头 汕头龙湖区凤凰山路10号(恒晖大厦首层)","汕头·正餐。主菜先定清蒸时鱼、卤水拼盘，甜点问杏香炭烧包、芋泥。高价食材单独确认，有特殊餐食需要的客人不点鹅肝。 人均约 ¥339（资料页参考，春节营业与价格待确认），常规时间 11:00-14:00 17:00-21:00。"],["苏南勤记卤鹅·百花路店","汕头 金平区百花路芙蓉园30幢102号之二","汕头·正餐。热卤鹅切盘、炒青菜、汤和主食。优先问去骨鹅肉，另备一份清淡菜，不把内脏当儿童菜。 人均约 ¥79（资料页参考，春节营业与价格待确认），常规时间 11:00-20:30。"],["龙福海鲜楼·练江路店","汕头 练江路与大南山路交叉口西南角","汕头·正餐。蒜蓉炊海虾、沙姜鸡、龙骨油甘汤、上汤时蔬，末尾上芋泥。按桌报价，问清海鲜斤两、做法和加工费。 人均约 ¥168（资料页参考，春节营业与价格待确认），常规时间 10:00-14:00 17:00-22:00。"],["福晋轩酒家·荣兴广场店","汕头 黄山路30号荣兴广场5楼","汕头·正餐。黑椒牛仔骨、私房豆腐、烧乳鸽、芋头蒸排骨。虾饺和凤爪适合午市，晚饭先问点心供应。 人均约 ¥78（资料页参考，春节营业与价格待确认），常规时间 07:30-14:00 17:00-21:00。"],["咸菜咖啡（小公园店）","汕头 汕头金平区德兴路50号101号房","汕头·小吃咖啡。想尝本地特调可分一杯咸菜咖啡，另一杯选老盐黄皮苏打。人多直接外带。 人均约 ¥30（资料页参考，春节营业与价格待确认），常规时间 09:00-22:00。"],["浮遊面包咖啡馆（小公园店）","汕头 金平区招商路金港广场B区6栋105号铺面(前卫发廊隔壁)","汕头·小吃咖啡。留一段坐下来休息的时间，试大红袍奶酪包、柚子气泡美式或老香黄苏打。 人均约 ¥35（资料页参考，春节营业与价格待确认），常规时间 09:30-23:00。"],["老妈宫粽球","汕头 新关街1号、3号、5号、7号","汕头·小吃咖啡。一只双烹粽球尝甜咸两味，分着吃，别每人一个。 人均约 ¥17（资料页参考，春节营业与价格待确认），常规时间 09:00-23:00。"],["飘香小食店（国平路店）","汕头 国平路39号","汕头·小吃咖啡。韭菜粿、笋粿和芋头粿挑两样，问能否小份拼盘。 人均约 ¥39（资料页参考，春节营业与价格待确认），常规时间 9:30-20:00。"],["福合沟无米粿甜汤粿品店","汕头 福平路20号之1店","汕头·小吃咖啡。无米粿与甜汤选一种。与福合埕牛肉丸是不同的店。 人均约 ¥18（资料页参考，春节营业与价格待确认），常规时间 09:30-23:30。"],["张钦德·广场老牌豆花甜汤（总店）","汕头 公园路3号汇涛花园7幢102铺面（近人民广场）","汕头·小吃咖啡。最后一碗豆花，先问糖和配料能否另放，吃不下就跳过。 人均约 ¥12（资料页参考，春节营业与价格待确认），常规时间 08:30-20:00。"],["海涛中餐厅·深圳凯宾斯基四楼","深圳 海德三道13号深圳凯宾斯基酒店4楼","深圳·正餐。先问小份卤水拼盘、老火汤和时蔬，主菜一桌一条清蒸鱼。晚到别点耗时的盆菜。 人均约 ¥289（资料页参考，春节营业与价格待确认），常规时间 11:30-14:00 17:30-21:00。"],["润园四季椰子鸡·南山海岸城店","深圳 文心五路33号海岸城购物中心4楼401号","深圳·正餐。原味椰子鸡、煲仔饭、娃娃菜。请服务员协助煮透，给孩子先盛热饭和去骨鸡肉。 人均约 ¥116（资料页参考，春节营业与价格待确认），常规时间 11:00-22:00。"],["蔡澜点心·粤菜·南山海岸城店","深圳 粤海街道海岸城购物中心一楼西区1楼172号铺","深圳·正餐。叉烧包、海鲜炒饭、凤爪与虾肠粉。回程日先上米饭、点心，过时直接去机场。 人均约 ¥86（资料页参考，春节营业与价格待确认），常规时间 08:00-22:00。"],["点都德·海岸城店","深圳 南山区粤海街道后海大道天利中央商务广场A座3层304-306","深圳·正餐。招牌虾饺、三丝炒面、红米肠、蒸排骨。两桌各下一单，比全团轮流加点更省时间。 人均约 ¥86（资料页参考，春节营业与价格待确认），常规时间 08:00-21:00。"],["夏宫·深圳南山香格里拉四楼","深圳 白石三道深湾汇云中心五期J座深圳南山香格里拉4层","深圳·正餐。先问酒店官网介绍的腌佛手瓜焖牛肉，也可问冬瓜盅、咕噜肉和时鱼。两桌用同一份菜单，先问能否去酒烹制。 人均约 ¥605（资料页参考，春节营业与价格待确认），常规时间 11:30-14:30 17:30-21:30。"],["润园四季椰子鸡·欢乐海岸店","深圳 沙河街道白石路东8号欢乐海岸东区曲水湾5栋F2","深圳·正餐。竹荪椰子鸡、炒米粉、时蔬和煲仔饭。先出孩子的熟食，别让幼儿靠锅。 人均约 ¥111（资料页参考，春节营业与价格待确认），常规时间 11:00-22:00。"],["春满园·蓝楹湾店","深圳 滨海大道2018号蓝楹湾度假酒店1栋","深圳·正餐。烤乳鸽、菜心、鸡汤和时令蒸鱼。点心晚市是否供应须另问。 人均约 ¥132（资料页参考，春节营业与价格待确认），常规时间 10:00-14:30 17:30-22:00。"],["观海·南山深湾店","深圳 后海中心路3088号深圳湾1号南区3楼301-303(科苑南路、东滨路、中心路)","深圳·正餐。片皮鸭、黑蒜汤和私房鸡。问鸭子需否提前预留，先把酱汁另上。 人均约 ¥288（资料页参考，春节营业与价格待确认），常规时间 11:00-14:30 17:30-22:00。"],["南海小厨·蛇口渔歌·海上世界店","深圳 招商街道水湾社区海上世界广场船尾5栋101","深圳·正餐。豆酱烧本港鲳鱼、水果咕噜肉、凤爪、陈皮红豆沙。问明鱼的重量和做法再确认。 人均约 ¥182（资料页参考，春节营业与价格待确认），常规时间 11:00-14:30 17:30-21:30。"],["船说茶点粤菜·海上世界店","深圳 招商街道水湾社区蛇口海上世界明华轮1E","深圳·正餐。清蒸多宝鱼、虾饺、状元及第粥。晚餐先问是否仍做粥点。 人均约 ¥137（资料页参考，春节营业与价格待确认），常规时间 09:30-22:00。"],["渔民食堂·蛇口码头店","深圳 望海路利安商务B座7-8楼","深圳·正餐。海青斑、熟虾和元贝，先问整桌套餐和加工费。高价海鲜按重量确认。 人均约 ¥380（资料页参考，春节营业与价格待确认），常规时间 11:00-16:30 17:00-22:30。"],["春满园·粤海大厦店","深圳 南海大道2616号粤海大厦中座1-3楼","深圳·正餐。豉汁排骨、葱花鸡蛋肠、腐皮卷和蒸凤爪配粥。晚市可换客家酿豆腐、筒骨萝卜汤和乳鸽。 人均约 ¥107（资料页参考，春节营业与价格待确认），常规时间 08:00-14:30 17:00-21:00。"],["荣粤酒家·科兴科学园店","深圳 科苑路15号科兴科学园B3栋","深圳·正餐。秘制红烧乳鸽、熟透的时鱼、时蔬和白饭，午市可加流沙包。两桌统一菜单，贵价海味另问。 人均约 ¥108（资料页参考，春节营业与价格待确认），常规时间 11:00-14:00 17:00-21:00。"],["锦堂春想·深圳湾首店","深圳 南山区海德三道大成基金总部4楼(深圳湾万象城斜对面)","深圳·正餐。怀旧橙香骨、明炉烧鹅、上汤豆苗和黑松露豆腐。若选海鲜或龙虾泡饭先问两桌总价。 人均约 ¥290（资料页参考，春节营业与价格待确认），常规时间 10:30-14:00 17:00-21:30。"],["SAANCI 山池咖啡（海上世界文化艺术中心店）","深圳 望海路1187号海上世界文化艺术中心一楼L1-103","深圳·小吃咖啡。选热拿铁或海盐青芒美式。客满就外带去海边，别耗时间等窗边。 人均约 ¥47（资料页参考，春节营业与价格待确认），常规时间 08:30-22:00。"],["phase coffee（OCT-LOFT 店）","深圳 开平街华侨城创意文化园南区F1栋105E","深圳·小吃咖啡。创意园南区 F1 栋，试凤梨 Dirty 或小拿铁，留意返程会合时间。 人均约 ¥40（资料页参考，春节营业与价格待确认），常规时间 08:30-19:00。"],["安琪拉·焙工坊","深圳 蛇口街道蛇口老街海韵嘉园中146号地铺(蛇口老街停车场出口)","深圳·小吃咖啡。挑一块小蛋糕分着吃，先问当日口味。以老街这一侧为终点，叫车去海上世界。 人均约 ¥44（资料页参考，春节营业与价格待确认），常规时间 11:00-19:30。"],["老字号蛇口德记烧腊饭店","深圳 南水路南水步行街55号","深圳·小吃咖啡。少量斩料试蜜汁叉烧或烧腩，别再各点一份烧腊饭。 人均约 ¥85（资料页参考，春节营业与价格待确认），常规时间 07:30-20:30。"],["嘉华小吃（蛇口市场店）","深圳 深圳市渔村路1号之二","深圳·小吃咖啡。来一碗牛腩云吞或一个干贝粽，和同伴分一份。 人均约 ¥33（资料页参考，春节营业与价格待确认），常规时间 07:00-21:00。"],["海珍迎囍皇宫·明珠广场店","汕尾 香洲路金海明珠广场1-3层","汕尾·正餐。芋头蒸排骨、薯粉饺、烧卖，补米饭和时蔬。提前报桌数，确认午市最后下单时间。 人均约 ¥67（资料页参考，春节营业与价格待确认），常规时间 07:30-14:30 17:00-21:30。"],["友谊大酒楼·汕尾大道店","汕尾 汕尾大道友谊大厦3-5楼","汕尾·正餐。干蒸烧卖、虾饺、紫菜卷。提前问能否落座即上点心，少占用下午车程。 人均约 ¥45（资料页参考，春节营业与价格待确认），常规时间 07:30-14:00。"],["海鲜人家大排档·二马路店","汕尾 广东省汕尾市城区二马路与联兴街交叉口西北20米","汕尾·正餐。热粥、蒸蛋、炒饭、青菜，鲜货先核价。幼儿另点白粥，避开带壳配料。 人均约 ¥45（资料页参考，春节营业与价格待确认），常规时间 10:30-21:00。"],["香得乐酒家·古城店","潮州 新桥路三利溪十六幢2-293号","潮州·正餐。老字号。卤水鹅、米汤石斑、芥蓝炒萝卜糕。2/10午餐先询、2/9晚餐备选；人均平日携程参考，两桌、同厅、春节营业与低消待电话确认，未订。 人均约 ¥100（资料页参考，春节营业与价格待确认），常规时间 11:00-14:00 16:30-20:00。"],["欢宴潮州菜馆·西荣路店","潮州 西荣路147号","潮州·正餐。沙姜鸡、油甘肉眼汤。2/8或2/9晚餐备选；人均平日携程参考，两桌、同厅、春节营业与低消待电话确认，未订。 人均约 ¥291（资料页参考，春节营业与价格待确认），常规时间 10:30-13:30 16:30-20:30。"],["采悦轩中餐厅·汕头龙光喜来登二楼","汕头 长平路11街区（汕头龙光喜来登酒店二楼）","汕头·正餐。8至10人大桌，烧鹅、乳鸽。2/10牛肉火锅排队就转这家、2/11晚备选；人均平日携程参考，两桌、同厅、春节营业与低消待电话确认，未订。 人均约 ¥107（资料页参考，春节营业与价格待确认），常规时间 晚市18:00-22:00。"],["东海酒家·长平东路店","汕头 长平路123号广海大厦二楼","汕头·正餐。大桌和宝宝椅，普宁豆腐、蟹肉饺、芋泥。2/11晚高预算备选；人均平日携程参考，两桌、同厅、春节营业与低消待电话确认，未订。 人均约 ¥890（资料页参考，春节营业与价格待确认），常规时间 11:00-13:30 17:00-21:00。"],["万丽轩中餐厅·深圳湾万丽酒店58楼","深圳 科技南路18号（深圳湾万丽酒店58楼）","深圳·正餐。大厅有包间，烧鸡、虾饼。2/13晚备选；人均平日携程参考，两桌、同厅、春节营业与低消待电话确认，未订。 人均约 ¥297（资料页参考，春节营业与价格待确认），常规时间 11:30-14:00 17:30-21:30。"],["云璟·深圳鹏瑞莱佛士酒店70楼","深圳 中心路3008号深圳湾1号T7（深圳鹏瑞莱佛士酒店70楼）","深圳·正餐。2026米其林二星，10间包房，问葵花鸡、炖汤。2/14人才公园后午餐唯一高预算升级选项，两桌不确定；人均平日携程参考，同厅、春节营业与低消待电话确认，未订。 人均约 ¥1020（资料页参考，春节营业与价格待确认），常规时间 11:30-14:30 17:30-22:00。"]],"routes":[["潮州","古城小吃三连","2027-02-09，咸水粿 → 六伯糖葱薄饼 → 胡荣泉。耗时约 2 小时，预算人均 ¥30–50（估算，待确认）。点单/玩法：咸水粿趁热吃、六伯糖葱薄饼（西马路210号）现做现吃、胡荣泉点鸭母捻和春卷；每家只点小份分着吃。 拥挤时：胡荣泉排队超过 20 分钟就删掉，前两家吃完直接去集合。 集合：15:55 广济门西岸集合。适合爱吃小吃的 2–5 人，主队照常午休。"],["潮州","咖啡配工夫茶","2027-02-09，踢桃咖啡 → 载阳茶馆。耗时约 2 小时，预算人均 ¥60–100（估算，待确认）。点单/玩法：踢桃喝杯咖啡看古城屋顶，再去载阳茶馆喝工夫茶、听潮剧片段（场次待确认）。 拥挤时：载阳茶馆等位久就删掉，在踢桃久坐到集合时间再走。 集合：15:55 广济门西岸集合。适合想慢下来的 2–5 人，主队照常午休。"],["潮州","老宅巷子线","2027-02-09，许驸马府 → 己略黄公祠 → 甲第巷。耗时约 2 小时，预算人均 ¥20–40 门票（估算，待确认）。点单/玩法：看宋代驸马府格局、己略黄公祠的木雕石雕，最后钻甲第巷看老宅门楼。 拥挤时：甲第巷人挤就只走巷口一段，不深入。 集合：15:55 广济门西岸集合。适合爱建筑的 2–5 人，主队照常午休。"],["潮州","亲子木雕寻宝","2027-02-09，木雕工作室一带 → 甲第巷。耗时约 1.5 小时，预算人均 ¥0–50（估算，待确认）。点单/玩法：给孩子一张寻宝清单：找龙、凤、花鸟、人物四种木雕纹样，拍照打卡集齐换小吃。 拥挤时：巷子拥挤就缩短清单，找到两种就收队。 集合：15:55 广济门西岸集合。适合带孩子的 2–5 人，主队照常午休。"],["汕头","老城粿品四连","2027-02-11，福合沟 → 飘香 → 老妈宫粽球 → 张钦德豆花。耗时约 2 小时，预算人均 ¥40–70（估算，待确认）。点单/玩法：无米粿、飘香小食、老妈宫粽球、张钦德豆花（公园路3号汇涛花园7幢102），一路小份分食；粽球可打包回酒店。 拥挤时：飘香排队久就删掉，保留福合沟和老妈宫两家招牌。 集合：16:50 前回君华海逸。适合爱吃小吃的 2–5 人，主队照常午休。"],["汕头","咖啡与老邮局","2027-02-11，咸菜咖啡 → 老邮局 → 浮遊。耗时约 2 小时，预算人均 ¥50–90（估算，待确认）。点单/玩法：咸菜咖啡尝个新鲜，老邮局看骑楼老建筑，浮遊面包咖啡收尾。 拥挤时：浮遊等位就删掉，老邮局看完直接回酒店。 集合：16:50 前回君华海逸。适合想拍照的 2–5 人，主队照常午休。"],["汕头","开埠老城线","2027-02-11，老邮局 → 开埠文化陈列馆 → 西堤公园。耗时约 2 小时，预算人均 ¥0–30（估算，待确认）。点单/玩法：从邮政总局大楼走到开埠馆看汕头开埠史，最后西堤公园看江景日落方向。 拥挤时：开埠馆人多就只看一楼展厅，西堤只到江边平台。 集合：16:50 前回君华海逸。适合爱历史的 2–5 人，主队照常午休。"],["汕头","亲子骑楼明信片","2027-02-11，小公园亭 → 老邮局 → 浮遊。耗时约 1.5 小时，预算人均 ¥30–60（估算，待确认）。点单/玩法：在小公园亭下拍照，老邮局买明信片写给家人（能否寄出待确认），浮遊吃面包休息。 拥挤时：小公园亭下人挤就远拍一张，不进人群中心。 集合：16:50 前回君华海逸。适合带孩子的 2–5 人，主队照常午休。"],["深圳","华侨城创意园线","2027-02-13，华侨城创意文化园 → Phase → 何香凝美术馆。耗时约 2 小时，预算人均 ¥40–80（估算，待确认）。点单/玩法：创意园逛小店和展览，Phase 喝咖啡，何香凝美术馆看展（春节开放待确认）。 拥挤时：美术馆排队就删掉，创意园多逛一会儿。 集合：16:20 欢乐海岸集合。适合爱逛展的 2–5 人，主队照常午休。"],["深圳","蛇口老味道三连","2027-02-14，嘉华小吃 → 德记烧腊 → 安琪拉焙坊。耗时约 1.5 小时，预算人均 ¥50–90（估算，待确认）。点单/玩法：嘉华吃煲仔饭/小吃，德记斩料烧腊，安琪拉买面包当次日早餐。 拥挤时：安琪拉排队就删掉，烧腊打包带走。 集合：16:10 明华轮集合。适合爱吃小吃的 2–5 人，主队照常午休。"],["深圳","海上世界文艺线","2027-02-14，南海意库 → 海上世界文化艺术中心 → 山池咖啡。耗时约 2 小时，预算人均 ¥50–90（估算，待确认）。点单/玩法：南海意库逛老厂房改造街区，文化艺术中心看海看展，山池咖啡收尾。 拥挤时：展览排队就删掉，只在临海平台散步。 集合：16:10 明华轮集合。适合想看海的 2–5 人，主队照常午休。"],["深圳","招商局史馆线","2027-02-14，招商局历史博物馆 → 海边平台 → 南海意库。耗时约 2 小时，预算人均 ¥0–40（估算，待确认）。点单/玩法：史馆看蛇口开发史，走到明华轮临海平台看海，再进南海意库喝东西。 拥挤时：南海意库人多就删掉，海边平台多待一会儿。 集合：16:10 明华轮集合。适合爱历史的 2–5 人，主队照常午休。"]],"stamp":"2027-01-01 13:51"};
+// Shared programme and private choices have different sources.
+const schedule=itinerary.days;
+const fold=(txt)=>txt.toLowerCase().replace(/[\s·,，、（()）\-—.。]/g,'');
+function knownPlace(s) {
+ const needle=fold(s);
+ if(needle.length<2)return '';
+ const keys=Object.keys(P);
+ return keys.find(k=>needle===fold(full(k)))||keys.find(k=>needle===fold(P[k].name))||keys.find(k=>fold(P[k].name).length>2&&needle.startsWith(fold(P[k].name))&&(!P[k].branch||needle.includes(fold(P[k].branch).replace(/店$/,''))))||'';
+}
+function searchPlace(label,q=label){
+ return '<a class="textbtn" href="https://uri.amap.com/search?keyword='+encodeURIComponent(q)+'&amp;callnative=1" rel="noopener noreferrer" target="_blank">'+esc(label)+'</a>'
+}
+function dataName(label,addr=''){
+ const k=knownPlace(label);
+ return k?'<button class="textbtn" data-open="'+k+'">'+esc(label)+'</button>':searchPlace(label,addr||label)
+}
+function notice(){
+ return '<div class="tripstamp"><span>全团行程</span>更新于 '+esc(itinerary.stamp)+' · 北京时间</div>'
+}
+function latestMeals(d){
+ return join(schedule[d].meals.map(([label,time,note,options])=>'<div class="tripsub"><b>'+esc(label+'　'+time)+'</b>'+(note?'<p>'+esc(note)+'</p>':'')+'<div class="tripoptions">'+join(options.map((item,i)=>'<span>'+(i?'备选':'首选')+' '+dataName(item)+'</span>'))+'</div></div>'))
+}
+function programme(d){
+ const item=schedule[d];
+ return notice()+'<h2>'+esc(item.title)+'</h2><ol class="triptimes">'+join(item.events.map(([t,title])=>'<li><time>'+esc(t)+'</time><span>'+esc(title)+'</span></li>'))+'</ol>'+(item.note?'<p class="tripnote">'+esc(item.note)+'</p>':'')+latestMeals(d)
+}
+function sourceCards(kind){
+ const isStay=kind==='stay', isWalk=kind==='walk';
+ let html='';
+ if(isStay){
+  html=join(itinerary.hotels.map(([city,hotel,addr,note])=>'<div class="tripsub"><b>'+esc(city)+'</b> '+dataName(hotel,addr)+'<p>'+esc([addr,note].filter(Boolean).join('　'))+'</p></div>'));
+ }else if(isWalk){
+  html=join(itinerary.routes.map(([city,label,note])=>'<div class="tripsub"><b>'+esc(city+' · '+label)+'</b><p>'+esc(note)+'</p></div>'))
+ }else{
+  html=join(schedule.map((s,i)=>'<div class="tripsub"><button class="textbtn" data-day="'+i+'">'+date(i)+'　'+esc(s.title)+'</button>'+latestMeals(i)+'</div>'))
+ }
+ const title=isStay?'三地住宿':isWalk?'半日路线与会合点':'每日餐厅安排';
+ return '<div class="card planTab tripsection">'+notice()+'<details'+(isStay?' open':'')+'><summary>'+title+'</summary>'+html+'</details>'+(kind==='food'?'<details><summary>餐厅与小吃资料 · '+itinerary.places.length+' 家</summary>'+join(itinerary.places.map(([n,a,x])=>'<div class="tripsub">'+dataName(n,a)+'<p>'+esc([a,x].filter(Boolean).join('　'))+'</p></div>'))+'</details>':'')+'</div>'
+}
+function tripPrint(){
+ $('print').innerHTML=join(schedule.map((item,d)=>'<div class="paperday"><h2>'+date(d)+'　'+esc(item.title)+'</h2>'+notice()+'<p>'+esc(item.note)+'</p>'+join(item.events.map(([t,v])=>'<p><b>'+esc(t)+'</b>　'+esc(v)+'</p>'))+join(item.meals.map(([label,time,note,options])=>'<section><b>'+esc(label+'　'+time)+'</b><p>'+esc(note)+'</p><p>'+esc(options.join(' / '))+'</p></section>'))+paperExtras(d)+(d===0?join(itinerary.hotels.map(v=>'<p>'+esc(v.filter(Boolean).join('　'))+'</p>')):'')+join(Object.entries(slots).filter(([k,v])=>v.d===d&&picked(k)&&store.picks[k]).map(([k,v])=>'<p>本机选择 · '+v.label+'　'+full(picked(k))+'　'+P[picked(k)].phone+'</p>'))+'</div>'))
+}
+function alignFlights(){
+ for(const [id,label,start,end,from,price] of itinerary.flights){
+  const list=id==='R'?backs:outs,code=label.match(/[a-z0-9]{2}\s?\d{3,4}/i),t=from.match(/T\s?\d/i);
+  const num=code?code[0].replace(/\s/g,'').toUpperCase():'',cost=price.replace(/[,，]/g,'').match(/\d{2,5}/);
+  const pos=list.findIndex(x=>x[1]===num),old=pos>=0?list.splice(pos,1)[0]:null;
+  if(!old)list.shift();
+  const airline=code?label.replace(code[0],'').trim():label;
+  list.unshift([airline,num||label,start,end,t?t[0].replace(/\s/g,''):old?old[4]:'待核',cost?Number(cost[0]):0,price.split('，').slice(1,2).join('')||from])
+ }
+}
+function sharedFlight(ret){
+ const key=ret?'R':itinerary.id;
+ return itinerary.flights.find(x=>x[0]===key)
+}
+function sharedFlightLabel(ret){
+ const [,label,start,end,from]=sharedFlight(ret);
+ return [label,start+'–'+end,from].join('　')
+}
+function sharedArrival(){
+ const a=schedule[0];
+ return a.events.slice(1,3).map(v=>v[0]+' '+v[1].split('。')[0]).join(' · ')
+}
+
 const P={"home":{"name":"府城小食馆","branch":"金龙宾馆店","style":"潮式点心","address":"环城南路金龙宾馆首层（近南门市场）","dish":"到得早再吃。笋粿、蒸排骨和鲜虾肠粉分两轮上，给孩子先留一碗粥。","hint":"南门市场附近，问清大巴下客位置。午市常规到14点，过点别去。","phone":"0768-2371735","price":[60,100],"ref":64,"img":["home0","home1"],"city":"cz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/2025172/115664.html","kind":"meal","xy":[164121,-71756],"coord":[116.645615,23.656175],"hours":"07:00-14:00　17:00-20:00"},"han":{"name":"韩上楼","branch":"凤凰洲总店","style":"潮粤家宴","address":"凤洲西路凤凰洲公园旁（近韩江大桥）","dish":"先问晚市烧鹅和热菜，可加一份热汤。红米肠、虾饺是早茶思路，晚市要另问。","hint":"在凤凰洲一侧。首问同厅两桌、临窗与电梯，不为看夜景排长队。","phone":"0768-2244888","price":[150,260],"ref":105,"img":["han0","han1"],"city":"cz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/467/7816302.html","kind":"meal","xy":[164731,-71078],"coord":[116.651725,23.649973],"hours":"08:00-14:00　17:00-21:00"},"cl":{"name":"枫春海鲜大排档","branch":"枫春路店","style":"潮菜海鲜","address":"枫春路与彩虹东路交界处","dish":"私房豆腐煲、卤水拼盘、白灼虾。石斑先报价再称重，清蒸后分出无刺小份。","hint":"资料列有10人以上大桌。适合不进古城的晚到方案，先问包间和海鲜结算方式。","phone":"0768-6875000","price":[120,210],"ref":103,"img":["cl0","cl1"],"city":"cz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/467/16238236.html","kind":"meal","xy":[161379,-71444],"coord":[116.61815,23.653281],"hours":"11:00-14:00　17:00-21:00"},"czr":{"name":"潮膳楼","branch":"古城东门街","style":"潮菜与粥","address":"东门街22号（位于古城中心,距离广济桥开元寺200米）","dish":"吃热的卤鹅、酸菜炒牛肉和砂锅粥，跳过生腌。确认粥底和配料是否含海鲜。","hint":"适合正在东门街、懒得再换车时。古城街窄，要先确认桌位和手推车入口。","phone":"15007688099","price":[90,160],"ref":79,"img":["czr0","czr1"],"city":"cz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/467/22477385.html","kind":"meal","xy":[164617,-72514],"coord":[116.650582,23.663127],"hours":"10:30-14:00　16:30-21:00"},"lot":{"name":"莲华素食府","branch":"开元广场","style":"潮州素斋","address":"开元路开元广场内","dish":"三菇汤、罗汉煲和菜脯粿条。请厨房少盐，糕烧番薯芋头分小份尝。","hint":"就在开元寺附近，午餐后离开古城。问包间是否要走楼梯，是否能先出热汤和白饭。","phone":"0768-2238033","price":[60,100],"ref":50,"img":["lot0","lot1"],"city":"cz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/215/115616.html","kind":"meal","xy":[164429,-72388],"coord":[116.6487,23.661966],"hours":"11:00-14:00　17:00-20:00"},"czb":{"name":"阿彬牛肉火锅","branch":"广济桥店","style":"鲜牛肉火锅","address":"太平街道东门街32-34号","dish":"牛肉饺、嫩肉和蔬菜，另请厨房做一碗全熟粿条。选这家后，晚上改吃鸿桃轩，避免连吃两餐火锅。","hint":"资料列有宝宝椅。东门街高峰拥挤，不能留两桌就不等位。","phone":"0768-3682222","price":[95,150],"ref":80,"img":["czb0","czb1"],"city":"cz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/33/16239065.html","kind":"meal","xy":[164640,-72521],"coord":[116.650819,23.663186],"hours":"11:00-21:00"},"ba":{"name":"八合里潮汕鲜牛肉火锅","branch":"八合里总店","style":"鲜牛肉火锅","address":"广东省汕头市金平区黄岗路坪东5座01号房","dish":"先上熟粿条、蔬菜，吊龙和嫩肉分批下。给需要单独出餐的家人那份请后厨单独煮熟。","hint":"热门总店。先问是否接受两桌同时入座和提前点单，只能排队就换店。注意黄岗路门牌以门店定位为准。","phone":"0754-88708552","price":[110,170],"ref":90,"img":["ba0","ba1"],"city":"st","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/2025172/5520487.html","kind":"meal","xy":[168666,-39633],"coord":[116.691153,23.361686],"hours":"09:30-23:30"},"wu":{"name":"杏花吴记牛肉火锅","branch":"新荷花园店","style":"手打牛肉丸","address":"金砂西路新荷花园A栋1层临街商铺","dish":"牛肉粿条、五花趾、牛肉丸。圆丸给幼儿切小再吃，餐椅放在远离锅和过道的一侧。","hint":"名店同样可能排队。和八合里二选一，不要到了现场再全员换店。","phone":"0754-87225148","price":[120,170],"ref":106,"img":["wu0","wu1"],"city":"st","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/215/16183236.html","kind":"meal","xy":[168029,-40084],"coord":[116.684761,23.36582],"hours":"09:30-21:30"},"hong":{"name":"鸿桃轩中餐厅","branch":"君华海逸二楼","style":"潮粤家宴","address":"金砂东路97号君华大酒店2楼(机场快线和动车快线东2线始发站斜对面)","dish":"护国菜羹、沉香菌鸡汤、红葱鲍汁芋头、清蒸鱼。给两桌都配热菜和主食，不需要点两份昂贵海味。","hint":"酒店官网列有9间包厢，携程列有宝宝椅。问能否同一包厢放两桌，电话接通后转3818。","phone":"0754-88191188","price":[130,240],"ref":82,"img":["hong0","hong1"],"city":"st","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/215/111530.html","kind":"meal","xy":[170966,-40213],"coord":[116.714193,23.367052],"hours":"08:00-14:00　17:30-21:30"},"bei":{"name":"北国饭店","branch":"小公园店","style":"海鲜家常菜","address":"小公园街道跃进路26号1-2层（汕头市人民政府南门西行50米）","dish":"百合玉米虾仁煲、铁板牛肉、锅贴和时蔬。孩子先吃主食，鱼类由大人分好再上小碗。","hint":"小公园外围的坐席午餐，资料列有宝宝椅。先问一楼两张邻桌，午市常规13:30结束。","phone":"0754-88270895","price":[85,140],"ref":75,"img":["bei0","bei1"],"city":"st","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/215/5520575.html","kind":"meal","xy":[167704,-38723],"coord":[116.681511,23.35332],"hours":"11:00-13:30　16:30-20:30"},"fun":{"name":"福合埕牛肉丸","branch":"福平路店","style":"牛肉丸与粿条","address":"小公园街道福平路福合综合大楼87-89号","dish":"若前晚没吃牛肉，可以在这里补上。先问是否能点熟食汤粉，配一份熟牛肉和青菜。","hint":"适合老街附近分桌快吃。出发前确认能否同时容纳两组，不要把走累的孩子带去等位。","phone":"0754-88288408","price":[85,130],"ref":80,"img":["fun0","fun1"],"city":"st","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/2025172/5520199.html","kind":"meal","xy":[167031,-39090],"coord":[116.674762,23.356669],"hours":"10:30-次日01:00"},"jian":{"name":"建业酒家","branch":"恒晖大厦店","style":"精细潮菜","address":"汕头龙湖区凤凰山路10号(恒晖大厦首层)","dish":"主菜先定清蒸时鱼、卤水拼盘，甜点问杏香炭烧包、芋泥。高价食材单独确认，有特殊餐食需求可不点鹅肝。","hint":"资料列有10人以上大桌。若想把预算放在潮菜上，先问两桌定制菜单、包间低消和服务费。","phone":"0754-88464255","price":[340,500],"ref":339,"img":["jian0","jian1"],"city":"st","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/215/5520152.html","kind":"meal","xy":[170944,-41186],"coord":[116.713973,23.375981],"hours":"11:00-14:00　17:00-21:00"},"stold":{"name":"苏南勤记卤鹅","branch":"百花路店","style":"狮头鹅与潮菜","address":"金平区百花路芙蓉园30幢102号之二","dish":"热卤鹅切盘、炒青菜、汤和主食。优先问去骨鹅肉，另备一份清淡菜，不把内脏当儿童菜。","hint":"资料列有10人以上大桌。先问堂食能否拼两桌、春节收档时间，也可提前打包。","phone":"13433809030","price":[90,150],"ref":79,"img":["stold0","stold1"],"city":"st","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/215/7846148.html","kind":"meal","xy":[170595,-40995],"coord":[116.710482,23.374226],"hours":"11:00-20:30"},"sw4":{"name":"海珍迎囍皇宫","branch":"明珠广场店","style":"粤式茶点","address":"香洲路金海明珠广场1-3层","dish":"芋头蒸排骨、薯粉饺、烧卖，补米饭和时蔬。提前报桌数，确认午市最后下单时间。","hint":"途经汕尾时才考虑。资料列有大桌，午市常规14:30结束，必须先让司机确认绕行和大巴停靠。","phone":"0660-3223333","price":[75,125],"ref":67,"img":["sw40","sw41"],"city":"sw","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/624/62743572.html","kind":"meal","xy":[37271,23890],"coord":[115.377651,22.777279],"hours":"07:30-14:30　17:00-21:30"},"you":{"name":"友谊大酒楼","branch":"汕尾大道店","style":"传统茶楼","address":"汕尾大道友谊大厦3-5楼","dish":"干蒸烧卖、虾饺、紫菜卷。提前问能否落座即上点心，少占用下午车程。","hint":"友谊大厦3至5楼。问电梯、大巴落客和最后点单时间。常规午市到14:00。","phone":"0660-3338333","price":[60,100],"ref":45,"img":["you0","you1"],"city":"sw","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/624/8134469.html","kind":"meal","xy":[36085,23934],"coord":[115.365775,22.776857],"hours":"07:30-14:00"},"sw3":{"name":"海鲜人家大排档","branch":"二马路店","style":"海鲜粥与热菜","address":"广东省汕尾市城区二马路与联兴街交叉口西北20米","dish":"热粥、蒸蛋、炒饭、青菜，鲜货先核价。幼儿另点白粥，避开带壳配料。","hint":"午市晚到的备选，街区拥挤。若不能确认下客点和两桌，留在服务区用餐。","phone":"13729543998","price":[90,160],"ref":45,"img":["sw30","sw31"],"city":"sw","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/624/145098504.html","kind":"meal","xy":[35926,25096],"coord":[115.36419,22.766142],"hours":"10:30-21:00"},"hai":{"name":"海涛中餐厅","branch":"深圳凯宾斯基四楼","style":"酒店粤菜","address":"海德三道13号深圳凯宾斯基酒店4楼","dish":"先问小份卤水拼盘、老火汤和时蔬，主菜一桌一条清蒸鱼。晚到别点耗时的盆菜。","hint":"住店不用再次上下车。资料列有10人以上大桌，拨酒店总机转海涛。午市通常11:30开始，晚市17:30。","phone":"0755-88888888","price":[200,350],"ref":289,"img":["hai0","hai1"],"city":"sz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/122765273.html","kind":"meal","xy":[-106535,51925],"coord":[113.93952,22.51816],"hours":"11:30-14:00　17:30-21:00"},"hm":{"name":"润园四季椰子鸡","branch":"南山海岸城店","style":"椰子鸡","address":"文心五路33号海岸城购物中心4楼401号","dish":"原味椰子鸡、煲仔饭、娃娃菜。请服务员协助煮透，给孩子先盛热饭和去骨鸡肉。","hint":"海岸城购物中心4楼，资料列有大桌。与欢乐海岸店不同，订位务必核实商场名称。","phone":"0755-83889331","price":[125,180],"ref":116,"img":["hm0"],"city":"sz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/132887547.html","kind":"meal","xy":[-106930,52055],"coord":[113.935568,22.516953],"hours":"11:00-22:00","poi":"B0HRVUT0LZ","credit":"高德分店实拍"},"tea":{"name":"蔡澜点心·粤菜","branch":"南山海岸城店","style":"港式点心","address":"粤海街道海岸城购物中心一楼西区1楼172号铺","dish":"叉烧包、海鲜炒饭、凤爪与虾肠粉。回程日先上米饭、点心，过时直接去机场。","hint":"商场一层。先问两桌能否同步叫号。返程前若要带行李，建议先寄存酒店。","phone":"0755-83523988","price":[95,145],"ref":86,"img":["tea0","tea1"],"city":"sz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/110000/22476304.html","kind":"meal","xy":[-106937,52025],"coord":[113.935494,22.517236],"hours":"08:00-22:00"},"ding":{"name":"点都德","branch":"海岸城店","style":"广式早茶","address":"南山区粤海街道后海大道天利中央商务广场A座3层304-306","dish":"招牌虾饺、三丝炒面、红米肠、蒸排骨。两桌各下一单，比全团轮流加点更省时间。","hint":"天利中央商务广场A座3层，资料列有8至10人大桌。早到也请先问是否可订。","phone":"0755-86521051","price":[90,140],"ref":86,"img":["ding0","ding1"],"city":"sz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/27/18457278.html","kind":"meal","xy":[-107067,51908],"coord":[113.934199,22.518316],"hours":"08:00-21:00"},"summer":{"name":"夏宫","branch":"深圳南山香格里拉四楼","style":"精致粤菜","address":"白石三道深湾汇云中心五期J座深圳南山香格里拉4层","dish":"先问酒店官网介绍的腌佛手瓜焖牛肉，也可问冬瓜盅、咕噜肉和时鱼。两桌用同一份菜单，先问能否去酒烹制。","hint":"米其林指南收录，未标作星级。资料列有大桌，优先问两桌包间总价、儿童餐和服务费。","phone":"0755-29338887","price":[500,750],"ref":605,"img":["summer0","summer1"],"city":"sz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/151787261.html","kind":"meal","xy":[-103477,51286],"coord":[113.970147,22.524137],"hours":"11:30-14:30　17:30-21:30"},"run":{"name":"润园四季椰子鸡","branch":"欢乐海岸店","style":"竹荪椰子鸡","address":"沙河街道白石路东8号欢乐海岸东区曲水湾5栋F2","dish":"竹荪椰子鸡、炒米粉、时蔬和煲仔饭。先出孩子的熟食，别让幼儿靠锅。","hint":"曲水湾5栋二楼，资料列有8至10人大桌。看海后想少换车可选，先问电梯和儿童椅。","phone":"0755-25895000","price":[120,180],"ref":111,"img":["run0"],"city":"sz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/136231744.html","kind":"meal","xy":[-101263,51434],"coord":[113.992341,22.522834],"hours":"11:00-22:00","poi":"B0FFF62D47","credit":"高德分店实拍"},"chun":{"name":"春满园","branch":"蓝楹湾店","style":"广府酒楼","address":"滨海大道2018号蓝楹湾度假酒店1栋","dish":"烤乳鸽、菜心、鸡汤和时令蒸鱼。点心晚市是否供应须另问。","hint":"蓝楹湾度假酒店1栋。资料列有10人以上大桌。夏宫预算过高或没包房时优先替补。","phone":"0755-88662899","price":[150,240],"ref":132,"img":["chun0","chun1"],"city":"sz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/73389227.html","kind":"meal","xy":[-101819,51608],"coord":[113.986773,22.521207],"hours":"10:00-14:30　17:30-22:00"},"szc":{"name":"观海","branch":"南山深湾店","style":"片皮鸭与粤菜","address":"后海中心路3088号深圳湾1号南区3楼301-303(科苑南路、东滨路、中心路)","dish":"片皮鸭、黑蒜汤和私房鸡。问鸭子需否提前预留，先把酱汁另上。","hint":"深圳湾1号南区，资料列有宝宝椅。适合从人才公园短驳过去，先问包间低消。","phone":"0755-86573799","price":[280,400],"ref":288,"img":["szc0","szc1"],"city":"sz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/22640832.html","kind":"meal","xy":[-106161,53178],"coord":[113.943266,22.506596],"hours":"11:00-14:30　17:30-22:00"},"sk":{"name":"南海小厨·蛇口渔歌","branch":"海上世界店","style":"蛇口海味","address":"招商街道水湾社区海上世界广场船尾5栋101","dish":"豆酱烧本港鲳鱼、水果咕噜肉、凤爪、陈皮红豆沙。问明鱼的重量和做法再确认。","hint":"明华轮船尾5栋，资料列有8至10人大桌。2月14日优先确认两桌能否相邻、会否限时。","phone":"0755-88271288","price":[180,290],"ref":182,"img":["sk0","sk1"],"city":"sz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/118847657.html","kind":"meal","xy":[-108829,55825],"coord":[113.916567,22.482105],"hours":"11:00-14:30　17:30-21:30"},"ship":{"name":"船说茶点粤菜","branch":"海上世界店","style":"船上粤菜","address":"招商街道水湾社区蛇口海上世界明华轮1E","dish":"清蒸多宝鱼、虾饺、状元及第粥。晚餐先问是否仍做粥点。","hint":"明华轮1E。提前问婴儿车能否通行、是否需要爬楼，以及同桌人数限制。","phone":"0755-26816520","price":[145,230],"ref":137,"img":["ship0","ship1"],"city":"sz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/63385604.html","kind":"meal","xy":[-108797,55675],"coord":[113.916889,22.483489],"hours":"09:30-22:00"},"fm":{"name":"渔民食堂","branch":"蛇口码头店","style":"码头海鲜","address":"望海路利安商务B座7-8楼","dish":"海青斑、熟虾和元贝，先问整桌套餐和加工费。高价海鲜按重量确认。","hint":"利安商务B座7至8楼，资料列有大桌。需从明华轮另行短驳，问清电梯、入口和大巴落点。","phone":"15889367486","price":[340,500],"ref":380,"img":["fm0","fm1"],"city":"sz","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/15894700.html","kind":"meal","xy":[-107662,55684],"coord":[113.928235,22.483416],"hours":"11:00-16:30　17:00-22:30"},"ch":{"name":"潮州古城戴斯精选温德姆酒店（潮州西湖店）","city":"cz","desc":"2月9日入住，10日退房。新洋路418号。准备一只过夜包，大行李尽量少拆。询问婴儿床、早餐及大巴临停。","short":"西湖温德姆","credit":"携程","img":["ch"],"url":"https://m.ctrip.com/html5/hotel/hoteldetail/135231008.html","kind":"hotel","xy":[162293,-73254],"coord":[116.627307,23.669867]},"jh":{"name":"汕头君华海逸酒店","city":"st","desc":"2月10日入住，12日退房。金砂路97号。问相邻静音房、婴儿床和早餐。二楼鸿桃轩可作为两天的晚饭后备。","short":"君华海逸","credit":"携程","img":["jh"],"url":"https://hotels.ctrip.com/hotels/detail/?hotelId=669657","kind":"hotel","xy":[170963,-40231],"coord":[116.714164,23.36722]},"sh":{"name":"深圳凯宾斯基酒店","city":"sz","desc":"2月12日入住，15日退房。海德三道13号。房价及库存还没确认。提前问大巴落客、婴儿床、相邻房和儿童早餐。","short":"凯宾斯基","credit":"凯宾斯基酒店","img":["sh"],"url":"https://www.kempinski.com/cn/hotel-shenzhen","kind":"hotel","xy":[-106535,51925],"coord":[113.93952,22.51816]},"arr":{"name":"揭阳潮汕国际机场","city":"cz","desc":"杭州出发，优先考虑中午前抵达的航班。拿齐行李、清点17人后联系司机，按当天指定地点上车。","short":"揭阳潮汕机场","credit":"Camerakid · CC BY-SA 3.0","img":["arr"],"url":"https://commons.wikimedia.org/wiki/File:Jieyang_Chaoshan_Airport.JPG","kind":"air","xy":[150952,-59939],"coord":[116.514,23.548]},"dep":{"name":"深圳宝安国际机场","city":"sz","desc":"优先下午或傍晚飞杭州。集合时间按计划起飞前3小时到航站楼，再扣实时车程和30分钟机动量倒推。核对实际航站楼。","short":"深圳机场","credit":"Windmemories · CC BY-SA 4.0","img":["dep"],"url":"https://commons.wikimedia.org/wiki/File:20241207_Aerial_view_of_Shenzhen_Bao%27an_International_Airport.jpg","kind":"air","xy":[-119106,40474],"coord":[113.814,22.624]},"pa":{"name":"潮州牌坊街","city":"cz","desc":"定位为整条街的参考点。只走开元寺与东门街相接的一段，不按图钉走完全程。两队约好在同一家店门口会合。","short":"牌坊街","credit":"Sgnpkd · CC BY-SA 4.0","img":["pa"],"url":"https://commons.wikimedia.org/wiki/File:Paifangjie_%28cropped%29.jpg","kind":"spot","xy":[164639,-73104],"coord":[116.650803,23.66853]},"kai":{"name":"潮州开元寺","city":"cz","desc":"上午短访，若排队超过15分钟，直接看外观，回到开元广场休息。","short":"开元寺","credit":"Windmemories · CC BY-SA 4.0","img":["kai"],"url":"https://commons.wikimedia.org/wiki/File:20230206_Kaiyuan_Temple%2C_Chaozhou_02.jpg","kind":"spot","xy":[164455,-72512],"coord":[116.64896,23.663103]},"bridge":{"name":"广济桥","city":"cz","desc":"看桥首选广济门城楼外的韩江西岸，图钉指桥体。无需走完整座桥，灯光秀和上桥时间以当日公告为准。","short":"广济桥","credit":"Akira CA · CC BY-SA 4.0","img":["bridge"],"url":"https://commons.wikimedia.org/wiki/File:Chaozhou_Guangji_Bridge_20191211_2.jpg","kind":"spot","xy":[165109,-72446],"coord":[116.655515,23.662508]},"park":{"name":"汕头小公园","city":"st","desc":"在中山纪念亭附近合影，选一条骑楼街慢走。步行吃力的一组可直接去午餐店。","short":"小公园","credit":"Windmemories · CC BY-SA 4.0","img":["park"],"url":"https://commons.wikimedia.org/wiki/File:20230206_Sun_Yat-sen_Memorial_Pavilion_02.jpg","kind":"spot","xy":[166931,-38722],"coord":[116.673756,23.353295]},"custom":{"name":"汕头海关关史陈列馆","city":"st","desc":"沿海滨看潮海关旧址外观。入馆只作可选活动，有台阶或排队就折返。","short":"潮海关旧址","credit":"Lhzss8 · CC BY-SA 4.0","img":["custom"],"url":"https://commons.wikimedia.org/wiki/File:%E6%BD%AE%E6%B5%B7%E5%85%B3%E6%97%A7%E5%9D%80.jpg","kind":"spot","xy":[167024,-38361],"coord":[116.67469,23.349981]},"talent":{"name":"深圳人才公园","city":"sz","desc":"湖边选一小段平路折返，不绕湖。带孩子找春笋形状的高楼，随后去午餐。","short":"人才公园","credit":"钉钉 · CC BY-SA 4.0","img":["talent"],"url":"https://commons.wikimedia.org/wiki/File:Shenzhen_Talents_Park_18.jpg","kind":"spot","xy":[-105793,52683],"coord":[113.946951,22.51117]},"sea":{"name":"海上世界明华轮","city":"sz","desc":"在广场合影。节日人流密集时跳过演出，提前到餐厅等位。","short":"明华轮","credit":"Charlie fong · CC BY-SA 4.0","img":["sea"],"url":"https://commons.wikimedia.org/wiki/File:Sea_World_in_Shekou_Shenzhen2021.jpg","kind":"spot","xy":[-108823,55689],"coord":[113.916624,22.483364]},"oct":{"name":"深圳欢乐海岸","city":"sz","desc":"把曲水湾作为休息点。若选夏宫，提前留时间短驳。下雨直接去室内。","short":"欢乐海岸","credit":"wanghongliu · CC BY-SA 3.0","img":["oct"],"url":"https://commons.wikimedia.org/wiki/File:%E6%AC%A2%E4%B9%90%E6%B5%B7%E5%B2%B8_OCT_Harbour_-_panoramio.jpg","kind":"spot","xy":[-101437,51155],"coord":[113.9906,22.5254]},"bay":{"name":"深圳湾公园（地铁站附近）","city":"sz","desc":"从深圳湾公园地铁站临海侧进入，沿海原路折返。图钉是入口片区，公园很长，请勿直接导航到公园中心。","short":"深圳湾公园","credit":"Mx. Granger · CC0","img":["bay"],"url":"https://commons.wikimedia.org/wiki/File:Shenzhen_Bay_Park_-_2019-12-09_-_1.jpg","kind":"spot","xy":[-101218,51654],"coord":[113.9928,22.5208]},"wux":{"address":"太平路兴宁巷中段","shop":true,"phone":"0768-2259326","hours":"10:00-15:00　16:00-20:30","ref":99,"name":"吴祥记潮州菜","short":"吴祥记","city":"cz","desc":"先问茶香虾、卤水拼盘、清蒸鱼和芋头红薯。两桌都先上热汤和白饭，再加少量潮州粿品。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/467/15444640.html","kind":"meal","img":["wux1","wux2"],"xy":[164293,-72259],"coord":[116.6473364,23.6607837],"branch":"兴宁巷店","style":"古城家宴","price":[120,195],"dish":"先问茶香虾、卤水拼盘、清蒸鱼和芋头红薯。两桌都先上热汤和白饭，再加少量潮州粿品。","hint":"中国潮州美食网记录过当地人在这里宴客。携程列有 8 至 10 人桌。预订时问院内两张邻桌、推车入口、是否按人头配菜，提前留出步行进巷的时间。","local":"本地宴客记录 · 8 至 10 人桌"},"hou":{"address":"分司后巷16号","shop":true,"phone":"13612451137","hours":"11:00-14:00　17:30-20:00","ref":102,"name":"后巷居潮州私房菜","short":"后巷居","city":"cz","desc":"油柑土鸡汤、热卤鹅、煎排骨、护国菜羹、时蔬。桌上先上两碗清淡汤，海鲜先确认价格。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/Chaozhou467/62859318.html","kind":"meal","img":["hou1","hou3"],"xy":[164688,-72760],"coord":[116.6513019,23.6653803],"branch":"温贡斋店","style":"古巷家常菜","price":[120,185],"dish":"油柑土鸡汤、热卤鹅、煎排骨、护国菜羹、时蔬。桌上先上两碗清淡汤，海鲜先确认价格。","hint":"携程列有 10 人以上大桌。古城里走完牌坊街可就近吃，口碑样本较少，列为顺路备选。问两桌能否同厅和门前台阶。","local":"顺路备选 · 10 人以上大桌"},"longfu":{"address":"练江路与大南山路交叉口西南角","shop":true,"phone":"0754-88306700","hours":"10:00-14:00　17:00-22:00","ref":168,"name":"龙福海鲜楼","short":"龙福海鲜楼","city":"st","desc":"蒜蓉炊海虾、沙姜鸡、龙骨油甘汤、上汤时蔬，末尾上芋泥。按桌报价，问清海鲜斤两、做法和加工费。","credit":"高德分店实拍","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/215/19020331.html","kind":"meal","img":["longfu0"],"xy":[171662,-41410],"coord":[116.7211717,23.3780455],"branch":"练江路店","style":"潮汕海鲜家宴","price":[170,260],"dish":"蒜蓉炊海虾、沙姜鸡、龙骨油甘汤、上汤时蔬，末尾上芋泥。按桌报价，问清海鲜斤两、做法和加工费。","hint":"携程列有 10 人以上大桌。有食客提到可坐 20 人的大包厢，尚不清楚能否摆两张圆桌。优先问同一包厢 8＋9、独立儿童椅、远离音响。若只剩一张大桌，请改问相邻桌。","local":"食客提到 20 人包厢 · 布局待问","poi":"B0FFIH7K2V"},"fuja":{"address":"黄山路30号荣兴广场5楼","shop":true,"phone":"0754-86868383","hours":"07:30-14:00　17:00-21:00","ref":78,"name":"福晋轩酒家","short":"福晋轩","city":"st","desc":"黑椒牛仔骨、私房豆腐、烧乳鸽、芋头蒸排骨。虾饺和凤爪适合午市，晚饭先问点心供应。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/2025172/5520761.html","kind":"meal","img":["fuja3","fuja2"],"xy":[174236,-39901],"coord":[116.746937,23.3642122],"branch":"荣兴广场店","style":"潮粤老酒楼","price":[95,155],"dish":"黑椒牛仔骨、私房豆腐、烧乳鸽、芋头蒸排骨。虾饺和凤爪适合午市，晚饭先问点心供应。","hint":"有当地朋友推荐早茶的食客记录，也有五楼大厅、六楼包房的用餐记录。先问五楼邻桌或六楼同房两桌，确认电梯和晚市菜单。离老城较远，更适合休息后从酒店出发。","local":"本地推荐记录 · 大厅与包房"},"chun2":{"address":"南海大道粤海大厦中座1至3楼","shop":true,"phone":"0755-26643363","hours":"08:00-14:30　17:00-21:00","ref":107,"name":"春满园","short":"春满园粤海","city":"sz","desc":"豉汁排骨、葱花鸡蛋肠、腐皮卷和蒸凤爪配粥。晚市可换客家酿豆腐、筒骨萝卜汤和乳鸽。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/shenzhen26/223431.html","kind":"meal","img":["chun23","chun24"],"xy":[-107766,52470],"coord":[113.9272022,22.5131087],"branch":"粤海大厦店","style":"广式早茶与家宴","price":[110,175],"dish":"豉汁排骨、葱花鸡蛋肠、腐皮卷和蒸凤爪配粥。晚市可换客家酿豆腐、筒骨萝卜汤和乳鸽。","hint":"携程有本地食客常去的评价和 10 人以上大桌记录。认准南海大道粤海大厦，和蓝楹湾店分开。问早茶能否留两桌、最迟抵店时间，勿带全团等号。","local":"老店早茶 · 10 人以上大桌"},"rong":{"address":"科苑路15号科兴科学园B3栋","shop":true,"phone":"0755-86951566","hours":"11:00-14:00　17:00-21:00","ref":108,"name":"荣粤酒家","short":"荣粤酒家","city":"sz","desc":"秘制红烧乳鸽、熟透的时鱼、时蔬和白饭，午市可加流沙包。两桌统一菜单，贵价海味另问。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/5185418.html","kind":"meal","img":["rong5","rong7"],"xy":[-106018,48603],"coord":[113.9446945,22.5488535],"branch":"科兴科学园店","style":"粤菜宴席","price":[125,210],"dish":"秘制红烧乳鸽、熟透的时鱼、时蔬和白饭，午市可加流沙包。两桌统一菜单，贵价海味另问。","hint":"携程列有宴会厅、宝宝椅和 10 人以上大桌。要坐两桌优先联系宴会接待，问是否有其他宴会、独立厅低消和园区大巴入口。科技园有绕行，适合有车时用。","local":"宴会厅 · 宝宝椅 · 大桌"},"jin":{"address":"南山区海德三道大成基金总部4楼(深圳湾万象城斜对面)","shop":true,"phone":"0755-86399299","hours":"10:30-14:00　17:00-21:30","ref":290,"name":"锦堂春想","short":"锦堂春想","city":"sz","desc":"怀旧橙香骨、明炉烧鹅、上汤豆苗和黑松露豆腐。若选海鲜或龙虾泡饭先问两桌总价。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/148846691.html","kind":"meal","img":["jin0","jin3"],"xy":[-106052,51891],"coord":[113.9443582,22.5184879],"branch":"深圳湾首店","style":"广府宴客菜","price":[300,430],"dish":"怀旧橙香骨、明炉烧鹅、上汤豆苗和黑松露豆腐。若选海鲜或龙虾泡饭先问两桌总价。","hint":"携程列有 10 人以上大桌，食客提到独立包房。靠近后海酒店，价位较高。问有无两桌连通包间、春节套餐和电梯入口。","local":"近酒店备选 · 有包房记录"},"jidi":{"name":"甲第巷","short":"甲第巷","city":"cz","desc":"看门额、石刻与屋檐。只沿公共巷道走，别进住户庭院，窄巷遇人群就折返。","credit":"携程景点图集","url":"https://gs.ctrip.com/html5/you/sight/chaozhou467/56808.html","kind":"spot","img":["jidi1","jidi0"],"xy":[164193,-72226],"coord":[116.646334,23.66048]},"huangg":{"name":"己略黄公祠","short":"己略黄公祠","city":"cz","desc":"义安路铁巷 2 号，观察潮州木雕与门楼。遇闭馆只看外观。","credit":"携程景点图集","url":"https://gs.ctrip.com/html5/you/sight/chaozhou467/56727.html","kind":"spot","img":["huangg1","huangg0"],"xy":[164390,-72770],"coord":[116.648311,23.665463]},"xu":{"name":"许驸马府","short":"许驸马府","city":"cz","desc":"中山路葡萄巷东府埕 4 号。看宋代宅院的格局，展陈与票务以当天公告为准。","credit":"携程景点图集","url":"https://gs.ctrip.com/html5/you/sight/chaozhou467/56728.html","kind":"spot","img":["xu0"],"xy":[164266,-73350],"coord":[116.647066,23.670771]},"kaibu":{"name":"汕头开埠文化陈列馆","short":"开埠陈列馆","city":"st","desc":"看老城商埠历史。若没开门就和邮政总局一起拍外观，不必等开馆。","credit":"携程景点图集","url":"https://gs.ctrip.com/html5/you/sight/shantou215/1486038.html","kind":"spot","img":["kaibu1"],"xy":[166942,-38606],"coord":[116.673871,23.352226]},"xidi":{"name":"西堤公园","short":"西堤公园","city":"st","desc":"沿江一段看礐石大桥和侨批文化。风大就取消西段，直接回小公园。","credit":"携程景点图集","url":"https://gs.ctrip.com/html5/you/sight/shantou215/2000188.html","kind":"spot","img":["xidi0","xidi1"],"xy":[166006,-38142],"coord":[116.664485,23.347946]},"post":{"name":"汕头邮政总局大楼","short":"老邮局","city":"st","desc":"拍门廊和立面，和开埠文化陈列馆相邻。只安排室外，尊重办公区域。","credit":"携程景点图集","url":"https://gs.ctrip.com/html5/you/sight/shantou215/5629365.html","kind":"spot","img":["post0","post1"],"xy":[166960,-38667],"coord":[116.674051,23.352787]},"art":{"name":"海上世界文化艺术中心","short":"文化艺术中心","city":"sz","desc":"有海边平台和艺术空间。提前核实展期，若临时闭展可以只看建筑和海。","credit":"携程景点图集","url":"https://gs.ctrip.com/html5/you/sight/shenzhen26/5052348.html","kind":"spot","img":["art0","art1"],"xy":[-108804,56034],"coord":[113.916813,22.480178]},"yk":{"name":"南海意库","short":"南海意库","city":"sz","desc":"蛇口的旧厂房改造街区。沿公共道路寻找工业构件和老厂房外墙，不进办公区。","credit":"携程景点图集","url":"https://gs.ctrip.com/html5/you/sight/shenzhen26/4713344.html","kind":"spot","img":["yk0"],"xy":[-108725,55326],"coord":[113.917602,22.486715]},"zhao":{"name":"招商局历史博物馆","short":"招商局史馆","city":"sz","desc":"蛇口近代航运与招商局历史。只有核实春节开放及预约方式后才入馆，未开放就从艺术中心开始。","credit":"携程景点图集","url":"https://gs.ctrip.com/html5/you/sight/shenzhen26/1509042.html","kind":"spot","img":["zhao0","zhao1"],"xy":[-109120,56298],"coord":[113.913656,22.477731]},"loft":{"name":"华侨城创意文化园","short":"华侨城创意园","city":"sz","desc":"从北区慢逛到南区，看看工厂改造、橱窗和书店。创意园与欢乐海岸是两个地方，需要接驳。","credit":"携程景点图集","url":"https://gs.ctrip.com/html5/you/sight/shenzhen26/1493491.html","kind":"spot","img":["loft0","loft1"],"xy":[-101177,49668],"coord":[113.993206,22.539147]},"hex":{"name":"何香凝美术馆","short":"何香凝美术馆","city":"sz","desc":"按春节开放公告和预约情况决定是否入馆。时间不够就留在创意园，不必赶场。","credit":"携程景点图集","url":"https://gs.ctrip.com/html5/you/sight/shenzhen26/50816.html","kind":"spot","img":["hex0","hex1"],"xy":[-102328,50300],"coord":[113.981667,22.533274]},"tita":{"address":"灶巷19号","shop":true,"phone":"0768-2298300","hours":"09:30-22:00","ref":27,"name":"Titalk cafe 踢桃咖啡（古城店）","short":"踢桃咖啡","city":"cz","desc":"灶巷内的咖啡小店，斑斓拿铁或冰淇淋咖啡挑一样。喝完沿老巷往北走。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/467/77723240.html","kind":"spot","img":["tita0","tita1"],"xy":[164271,-72343],"coord":[116.6471223,23.6615532]},"teaHouse":{"address":"太平街道义安路英聚巷6号(竹木门)","shop":true,"phone":"0768-2185228","hours":"10:00-23:00","ref":74,"name":"载阳茶馆（牌坊街店）","short":"载阳茶馆","city":"cz","desc":"坐下来喝一泡工夫茶。先问茶位、起订人数及是否有演出费。和载阳家私房菜是不同门店。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/2100479/77723694.html","kind":"spot","img":["teaHouse0","teaHouse1"],"xy":[164575,-72838],"coord":[116.650164,23.6660932]},"xianshui":{"address":"开元路与上西平路交叉口驻影摄像馆旁（顺丰茶庄对面）","shop":true,"phone":"13670720093","hours":"11:00-23:00","ref":10,"name":"开元上西平咸水粿（开元店）","short":"上西平咸水粿","city":"cz","desc":"先分一份菜脯咸水粿，刚蒸的等凉一点再吃。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/chaozhou467/115615.html","kind":"spot","img":["xianshui0"],"xy":[164184,-72540],"coord":[116.6462471,23.6633583]},"liu":{"address":"湘桥区太平街道西马路210号","shop":true,"phone":"13413745500","hours":"09:00-20:00","ref":6,"name":"六伯正宗糖葱薄饼","short":"六伯薄饼","city":"cz","desc":"买一份现包的糖葱薄饼，趁脆分享。对花生或芝麻过敏先核实。 店名又作西马路糖葱薄饼。携程与发现潮汕均指向西马路 210 号。地图按携程门店坐标标注，到街上请认门牌。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/Chaozhou467/19257197.html","kind":"spot","img":["liu0","liu2"],"xy":[164059,-72709],"coord":[116.6449913,23.6648987]},"hurong":{"address":"太平街道太平路183-185号(即状元牌坊旁边)","shop":true,"phone":"13670776143","hours":"11:00-20:00","ref":19,"name":"胡荣泉（太平路）","short":"胡荣泉","city":"cz","desc":"春饼和一碗热鸭母捻可分着尝，若队伍长就只打包一份饼。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/2097498/115663.html","kind":"spot","img":["hurong0","hurong2"],"xy":[164627,-72895],"coord":[116.6506819,23.666614]},"salty":{"address":"汕头金平区德兴路50号101号房","shop":true,"phone":"13670455779","hours":"09:00-22:00","ref":30,"name":"咸菜咖啡（小公园店）","short":"咸菜咖啡","city":"st","desc":"想尝本地特调可分一杯咸菜咖啡，另一杯选老盐黄皮苏打。人多直接外带。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/215/145738254.html","kind":"spot","img":["salty0"],"xy":[166648,-38582],"coord":[116.6709192,23.352001]},"floatc":{"address":"金平区招商路金港广场B区6栋105号铺面(前卫发廊隔壁)","shop":true,"phone":"13610156837","hours":"09:30-23:00","ref":35,"name":"浮遊面包咖啡馆（小公园店）","short":"浮遊咖啡","city":"st","desc":"留一段坐下来休息的时间，试大红袍奶酪包、柚子气泡美式或老香黄苏打。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/2085456/24987275.html","kind":"spot","img":["floatc1","floatc0"],"xy":[167159,-38479],"coord":[116.6760408,23.3510662]},"zong":{"address":"新关街1号、3号、5号、7号","shop":true,"phone":"18319882732","hours":"09:00-23:00","ref":17,"name":"老妈宫粽球","short":"老妈宫粽球","city":"st","desc":"一只双烹粽球尝甜咸两味，分着吃，别每人一个。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/215/17681869.html","kind":"spot","img":["zong0","zong1"],"xy":[167316,-38659],"coord":[116.6776157,23.3527176]},"piao":{"address":"国平路39号","shop":true,"phone":"0754-88287111","hours":"9:30-20:00","ref":39,"name":"飘香小食店（国平路店）","short":"飘香小食","city":"st","desc":"韭菜粿、笋粿和芋头粿挑两样，问能否小份拼盘。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/215/5520208.html","kind":"spot","img":["piao0","piao1"],"xy":[166953,-39009],"coord":[116.673979,23.3559243]},"fuheg":{"address":"福平路20号之1店","shop":true,"phone":"0754-88440706","hours":"09:30-23:30","ref":18,"name":"福合沟无米粿甜汤粿品店","short":"福合沟","city":"st","desc":"无米粿与甜汤选一种。与福合埕牛肉丸是不同的店。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/2/5520213.html","kind":"spot","img":["fuheg0","fuheg1"],"xy":[167029,-39394],"coord":[116.6747404,23.3594663]},"douhua":{"address":"金平区公园路3号汇涛花园7幢102铺面，近人民广场","shop":true,"phone":"13531204368","hours":"08:30-20:00","ref":12,"name":"张钦德·广场老牌豆花甜汤（总店）","short":"广场豆花","city":"st","desc":"最后一碗豆花，先问糖和配料能否另放，吃不下就跳过。 高德店名为广场老牌豆花甜汤（总店），请认准公园路汇涛花园。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/shantou215/111552.html","kind":"spot","img":["douhua0","douhua1"],"xy":[167879,-38811],"coord":[116.6832641,23.3541271],"poi":"B0FFIIOI9V"},"saan":{"address":"望海路1187号海上世界文化艺术中心一楼L1-103","shop":true,"phone":"0755-82519452","hours":"08:30-22:00","ref":47,"name":"SAANCI 山池咖啡（海上世界文化艺术中心店）","short":"山池咖啡","city":"sz","desc":"选热拿铁或海盐青芒美式。客满就外带去海边，别耗时间等窗边。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/134794726.html","kind":"spot","img":["saan0"],"xy":[-108765,56008],"coord":[113.9172072,22.4804113]},"phase":{"address":"开平街华侨城创意文化园南区F1栋105E","shop":true,"phone":"19129916551","hours":"08:30-19:00","ref":40,"name":"phase coffee（OCT-LOFT 店）","short":"Phase 咖啡","city":"sz","desc":"创意园南区 F1 栋，试凤梨 Dirty 或小拿铁，留意返程会合时间。","credit":"高德分店实拍","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/134794833.html","kind":"spot","img":["phase0"],"xy":[-101174,49872],"coord":[113.993237,22.5372599],"poi":"B0J1NCK811"},"ang":{"address":"蛇口街道蛇口老街海韵嘉园中146号地铺(蛇口老街停车场出口)","shop":true,"phone":"13823773998","hours":"11:00-19:30","ref":44,"name":"安琪拉·焙工坊","short":"安琪拉焙坊","city":"sz","desc":"挑一块小蛋糕分着吃，先问当日口味。以老街这一侧为终点，叫车去海上世界。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/22638210.html","kind":"spot","img":["ang0","ang1"],"xy":[-107932,55418],"coord":[113.9255432,22.4858704]},"deji":{"address":"南水路南水步行街55号","shop":true,"phone":"0755-26678829","hours":"07:30-20:30","ref":85,"name":"老字号蛇口德记烧腊饭店","short":"德记烧腊","city":"sz","desc":"少量斩料试蜜汁叉烧或烧腩，别再各点一份烧腊饭。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/21408578.html","kind":"spot","img":["deji2","deji1"],"xy":[-107657,55317],"coord":[113.9282908,22.486812]},"deli":{"address":"深圳市渔村路1号之二","shop":true,"phone":"15014140775","hours":"07:00-21:00","ref":33,"name":"嘉华小吃（蛇口市场店）","short":"嘉华小吃","city":"sz","desc":"来一碗牛腩云吞或一个干贝粽，和同伴分一份。","credit":"携程门店图集","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/12414682.html","kind":"spot","img":["deli0","deli1"],"xy":[-107674,55423],"coord":[113.9281196,22.4858338]}},M={};
+Object.assign(P,{"cai13":{"address":"金霞街道11街区龙光喜来登酒店2楼(苏宁广场、林百欣时代广场、林百欣图书馆附近)","badge":"8–10 人大桌 · 问两桌","branch":"汕头龙光喜来登二楼","city":"st","coord":[116.7182236,23.3603936],"dish":"烧鹅、脆皮乳鸽、沙茶牛肉炒粿条和热汤。晚市如有虾饺可以给孩子先点一笼。","hint":"酒店总机转二楼。携程列有 8 至 10 人大桌，先问两桌相邻与儿童椅，再谈套餐。","hours":"18:00-22:00","img":["cai13x2","cai13x0"],"kind":"meal","name":"采悦轩中餐厅","phone":"0754-89998888","price":[110,200],"ref":107,"source":"","sourceTitle":"","style":"潮粤家宴","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/215/12500759.html","xy":[171368,-39487]},"donghai13":{"address":"汕头龙湖区珠池街道长平路123号(广海大厦2楼)","badge":"大桌与宝宝椅 · 高预算","branch":"长平东路店","city":"st","coord":[116.7304376,23.3622839],"dish":"普宁豆腐、蟹肉饺、煎粿条、芋泥。蒜焗蟹先确认时价，整桌预算谈好再加菜。","hint":"1992 年起家的潮菜馆。携程列有 8 至 10 人大桌及宝宝椅。先报两桌总预算，要求海鲜逐项报价。","hours":"11:00-13:30　17:00-21:00","img":["donghai13x1","donghai13x2"],"kind":"meal","name":"东海酒家","phone":"0754-88860828","price":[750,1100],"ref":890,"source":"https://foodnwine.ifeng.com/c/82cQp65A6d9","sourceTitle":"凤凰网 · 东海酒家","style":"传统潮菜","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/2/5520234.html","xy":[172588,-39692]},"huanyan13":{"address":"西荣路147号","badge":"私房菜 · 先问房型","branch":"西荣路店","city":"cz","coord":[116.638197,23.6802374],"dish":"沙姜鸡、油甘肉眼汤、软炸豆腐鱼、炒时蔬。清蒸海鱼先问重量和总价，第一轮不点生食。","hint":"西荣路靠北，适合住在新洋路的首晚。先问包厢座位，能否同层两桌、按桌订餐。","hours":"10:30-13:30　16:30-20:30","img":["huanyan13x0","huanyan13x2"],"kind":"meal","name":"欢宴潮州菜馆","phone":"0768-2139898","price":[270,380],"ref":291,"source":"","sourceTitle":"","style":"潮州私房菜","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/467/13866273.html","xy":[163381,-74385]},"lake":{"city":"cz","coord":[116.641861,23.671375],"credit":"携程景点图集","desc":"湘桥区环城西路中段。初五退房后可沿湖慢走，找湖心亭合影，不必上山。请司机按当天限行和停车要求确认落客点。携程列出的票务咨询电话为 0768-2220731。","img":["lake"],"kind":"spot","name":"潮州西湖公园","short":"潮州西湖","url":"https://you.ctrip.com/sight/chaozhou467/56665.html","xy":[163746,-73417]},"qian":{"address":"新洋路民主大厦1-2层9-14号","branch":"新洋路总店","city":"cz","coord":[116.6269646,23.667184],"dish":"家乡炒鱼面、手工鲍汁豆腐、芥兰炒牛肉和热卤水拼盘，补清汤、白饭。请把牛肉炒熟，幼儿另盛小份，生腌不点。","hint":"携程列有 8 至 10 人大桌。与温德姆同在新洋路，先问一楼两张邻桌或二楼电梯、儿童椅、春节套餐和晚到保留时间。","hours":"11:30-14:00　17:30-20:30","img":["qian0","qian1"],"kind":"meal","name":"千潮宴潮州菜","phone":"0768-2186238","price":[120,200],"ref":102,"style":"潮州家常菜","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/467/78685206.html","xy":[162259,-72961]},"wanli13":{"address":"深圳市南山区科技南路18号深圳湾万丽酒店58层","badge":"大桌与包间 · 问低消","branch":"深圳湾万丽酒店58楼","city":"sz","coord":[113.9509328,22.5316299],"dish":"问脆皮烧鸡、虾饼、金汤豆腐与炖汤。若带孩子，可让两桌同步先上饭和热汤。","hint":"适合 2 月 13 日欢乐海岸散步后。酒店有大厅和包间，先问同厅两张 8 至 10 人大桌、停车口与等梯时间。","hours":"11:30-14:00　17:30-21:30","img":["wanli13x0","wanli13x2"],"kind":"meal","name":"万丽轩中餐厅","phone":"0755-81202278","price":[280,420],"ref":297,"source":"https://www.marriott.com/en-us/hotels/szxrb-renaissance-shenzhen-bay-hotel/dining/","sourceTitle":"万豪酒店餐饮","style":"高层景观粤菜","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/25046708.html","xy":[-105395,50469]},"xdl13":{"address":"新桥路三利溪十六幢2-293号（新桥路与永护路交界处东北角）","badge":"老字号 · 有包房","branch":"古城店","city":"cz","coord":[116.6375119,23.6625761],"dish":"先点卤水鹅肉、米汤石斑鱼、芥蓝炒萝卜糕和上汤苋菜，孩子先上菜脯炒饭。","hint":"古城西边的老字号，适合和西湖放在同一段。先问包房能否摆两桌，午饭约好上菜时间，留出取行李时间。","hours":"11:00-14:00　16:30-20:00","img":["xdl13x1","xdl13x2"],"kind":"meal","name":"香得乐酒家","phone":"0768-2895142","price":[100,160],"ref":100,"source":"https://www.czcityofgastronomy.com/detail/257","sourceTitle":"中国潮州美食网","style":"传统潮菜","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/467/12569282.html","xy":[163312,-72456]},"yunjing13":{"address":"广东省深圳市南山区中心路3008号深圳湾1号T7鹏瑞莱佛士酒店70楼","badge":"2026 米其林二星 · 高预算","branch":"深圳鹏瑞莱佛士酒店70楼","city":"sz","coord":[113.9423217,22.5059213],"dish":"问葵花鸡、例炖汤、烧味和清蒸海鱼。请餐厅按预算出两桌同菜单，逐项列明服务费和时价海鲜。","hint":"莱佛士官网列出 10 间包房。优先询 2 月 14 日人才公园后午餐，11:30 开市。确认能否同房两桌、儿童入席与低消，不可订就留在后海。","hours":"11:30-14:30　17:30-22:00","img":["yunjing13x1","yunjing13x2"],"kind":"meal","name":"云璟","phone":"0755-81219372","price":[900,1400],"ref":1020,"source":"https://guide.michelin.com/en/article/michelin-guide-ceremony/michelin-stars-guangzhou-shenzhen-2026","sourceTitle":"米其林指南 · 广深 2026","style":"高端粤菜","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/26/77903905.html","xy":[-106255,53251]},"zai":{"address":"义安路铁巷15号（己略黄公祠进入50米）","branch":"义安路铁巷","city":"cz","coord":[116.6468104,23.6655999],"dish":"先按两桌报预算，请厨房配清蒸鱼、热汤、时蔬和主食。龙虾先核价，冷盘换热菜，甜品问芋泥能否做小份。","hint":"携程列有 10 人以上大桌，店在巷内。先核实两张邻桌、台阶和推车入口，大巴在外围接送。午市通常 13:30 收档。","hours":"10:30-13:30　16:30-19:30","img":["zai0","zai1"],"kind":"meal","name":"载阳家·潮州菜","phone":"13376736102","price":[170,270],"ref":161,"style":"古厝私房菜","url":"https://gs.ctrip.com/html5/you/foods/fooddetail/467/131765703.html","xy":[164240,-72785]}});
 const DAYS=[
 {city:'潮州',title:'到潮州，先安顿再看桥',cover:'bridge',tag:'杭州 → 揭阳 → 潮州',base:'ch',areas:['cz'],tip:'如果14:00后才能离开机场，先在机场吃饭，跳过古城。广济桥留到明早。',events:[
 ['落地','机场集合 · 包车到潮州','按取行李后约45分钟集合来留时间。车程预留60至90分钟，先到酒店寄存行李，别带箱子进古城。','arr ch'],
@@ -148,13 +433,14 @@ function near(k){let s=compare&&slots[compare].what.includes(k)?compare:Object.k
 function showPlace(k,s=''){
   current=k;currentSlot=s;const p=P[k],food=p.kind==='meal',gallery=join(p.img.map((img,i)=>'<button type="button" data-zoomphoto="'+i+'" aria-label="放大第'+(i+1)+'张照片">'+photo(k,i,true)+'</button>'));
   let side=food?'<span class="chip orange">'+p.style+'</span> <span class="chip">'+p.branch+'</span><h2>'+p.name+'</h2><p>携程常规人均约 <b>¥'+p.ref+'</b>　'+url(p.url,'图集与分店资料')+'</p><div class="note"><span class="mini">17 人备款 '+budget(p,17)+'</span><br><small>按每人 '+budget(p)+' 匡算，含儿童席位。春节套餐、包厢低消和服务费另核。</small></div><h4>两桌怎么点</h4><p>'+p.dish+'</p><h4>订位前要问</h4><p>'+p.hint+'</p><small>图片来源为'+(p.poi?'高德分店实拍':'携程分店图集')+'，点图放大。菜品以当日菜单为准。</small>':'<span class="chip">'+city[p.city]+' · '+(p.shop?'小吃与咖啡':({hotel:'暂定住宿',air:'机场',spot:'游览点'})[p.kind])+'</span><h2>'+p.name+'</h2><p>'+p.desc+'</p><p class="small">'+url(k==='phase'?navUrl(k):p.url,(p.kind==='hotel'?'酒店与图片来源':'照片原作')+' · '+p.credit+'')+(p.credit.includes('BY-SA')?'　'+url('https://creativecommons.org/licenses/by-sa/'+p.credit.slice(-3)+'/','许可'):'')+'</p>';
+  side=quickLink(k)+side+extrasForPlace(k);
   if(p.shop&&!food)side+='<div class="note">平日人均约 ¥'+p.ref+'　·　小组分食另算<br>'+p.hours+'<br><small>春节可能调整营业，请当天核实。</small></div>';
   if(k==='wux')side+='<p>'+url('https://www.czcityofgastronomy.com/detail/1019','中国潮州美食网 · 本地宴客记录')+'</p>';
   if(k==='longfu')side+='<p class="small">照片为该分店菜品，包厢和桌型请向店家另行核实。</p>';
   if(k==='liu')side+='<p>'+url('https://chaoshan.site/poi/ximalu-sweet-pancake','发现潮汕 · 门牌资料')+'</p>';
   if(p.poi&&k!=='douhua')side+='<p>'+url(navUrl(k),'高德分店与照片来源')+'</p>'; if(k==='douhua')side+='<p>'+url('https://www.amap.com/place/B0FFIIOI9V','高德 · 广场老牌豆花甜汤总店')+'</p>';
   if(p.markOnly)side+='<p class="note">图为品牌封面，暂未核实这家店的实景照片。</p>';
-  let foot=food&&s?'<small>'+date(slots[s].d)+' · '+at(s,k)+' '+slots[s].label+'<br>'+status(s,k)+' · 选择不会提交预订</small><button class="btn solid" data-pick="'+k+'" data-s="'+s+'">'+(picked(s)===k?'保留这家':'选这家')+'</button>':'<small>点位仅供参考，请在高德核对入口。</small><button class="btn solid" data-close>回到行程</button>';
+  let foot=food&&s?'<small>'+date(slots[s].d)+' · '+at(s,k)+' '+slots[s].label+'<br>'+status(s,k)+' · 选择不会提交预订</small><button class="btn solid" data-pick="'+k+'" data-s="'+s+'">'+(picked(s)===k?'保留这家':'选这家')+'</button>':'<small>点位仅供参考，请在高德核对入口。</small><button class="btn solid" data-close>返回</button>';
   $('pop').innerHTML='<button class="close" data-close aria-label="关闭详情">×</button><div class="gallery '+(p.markOnly?'logo':'')+'">'+gallery+'</div><div class="details"><div>'+side+'</div><div><div id="miniMap" class="map"></div><h4>'+distance(k)+'</h4><p>'+city[p.city]+' · '+(p.address||p.name)+'</p>'+(food?'<p><b>'+refPoint(k,s)+'</b>常规营业时段<br>'+p.hours+'<br><small>春节营业及最后点单时间另问门店。</small></p>':'')+'<div class="actions">'+url(navUrl(k),'高德定位','btn solid')+(p.phone?'<a class="btn" href="tel:'+p.phone.replace(/-/g,'')+'">☎ '+p.phone+'</a>':'')+'</div><p class="small">图钉为参考位置。大巴上下客点及步行入口请另问。'+(k==='summer'?url('https://guide.michelin.com/tw/zh_TW/guangdong-province/shenzhen_1030672/restaurant/summer-palace-1251117','米其林指南'):'')+'</p>'+(food?'<p class="small">一桌 8 人、一桌 9 人，含 1 张儿童椅。先上全熟热菜、米饭和清淡汤羹，生熟分开，幼儿餐另分。</p>':'')+'</div></div><div class="popfoot">'+foot+'</div>';
   if(!$('pop').open)$('pop').showModal();$('pop').scrollTop=0;
   let h=inn[p.city];startMap($('miniMap'),p.kind==='air'?'all':p.city,[k,...(h&&h!==k&&k!=='hai'&&k!=='hong'?[h]:[])],true);
@@ -212,24 +498,12 @@ function draw(el){
  el.querySelector('svg').innerHTML=join(lines)+join(pins)+join(tags)+'<path stroke="#244540" d="M10,'+(H-12)+' v4 h'+(m*r/1.025)+' v-4" fill="none"/><text x="10" y="'+(H-14)+'" style="paint-order:stroke;stroke:white;stroke-width:3;fill:#163e37;font-size:10px">'+(m>=1000?m/1000+' km':m+' m')+'</text>';
  el.style.touchAction=z>1?'none':'pan-y';el.style.cursor=z>1?'grab':'auto'
 }
-function meal(s){
- let {what,d}=slots[s],k=picked(s);
- let note=s==='0-4'&&k&&k===picked('0-1')?'与中午同店，建议更换一家。':s==='3-2'&&!k?'默认在服务区用餐，以下三家均需另行下高速。':s==='6-1'&&!k?'暂按在机场用餐，按航班调整。':!k?'已将本餐设为自理。':status(s)==='无位'?'这家已标为无位，请改选。':s==='1-4'&&picked('1-2')==='czb'&&k!=='hong'?'中午已选牛肉火锅，晚上建议改为鸿桃轩。':s==='2-4'&&(picked('1-4')===k||picked('2-2')===k)?'与前一餐或昨晚是同一家，可改选建业或勤记。':s==='5-2'&&[picked('4-4'),picked('3-5')].some(v=>v==='hm'||v==='run')&&k==='hm'?'之前已选椰子鸡，今天可改观海。':'';
- return '<div class="mealbox">'+(note?'<div class="warn" style="margin:0 0 8px">'+note+'</div>':'')+'<div class="choices">'+join(what.map((id,j)=>{let p=P[id],active=id===k;return '<button class="choice '+(p.markOnly?'brandpic ':'')+(p.local?'extra ':'')+(active?'on':'')+'" data-open="'+id+'" data-s="'+s+'">'+photo(id)+'<span class="tag">'+(active?'已选 · '+status(s):p.local?'聚餐备选':j?'备选 '+j:'首选')+'</span><div class="ct"><b>'+p.name+'</b><small>'+p.branch+'</small><span>约 ¥'+p.ref+' / 人</span></div></button>'}))+'</div><div class="under"><button class="textbtn" data-compare="'+s+'">在地图上比较本餐选项</button><button class="textbtn dull" data-s="'+s+'" data-pick="'+(k?'':what[0])+'">'+(k?(s==='3-2'?'改回服务区':s==='6-1'||s==='0-1'?'改在机场吃':'本餐自理'):'改选第一家')+'</button></div></div>'
-}
 function dayMap(){
  let opts=DAYS[day].areas.concat('all');
  $('mapcard').innerHTML='<div class="mapTop"><b>'+(compare?'餐厅对比':area==='all'?'沿途住宿':'当天位置')+'</b><div class="seg">'+join(opts.map(a=>'<button class="'+(area===a?'active':'')+'" data-area="'+a+'">'+city[a]+(a==='sw'?'备选':'')+'</button>'))+'</div></div><div id="mainMap" class="map"></div><div class="legend">'+join(['hotel','meal','spot','air'].map((k,i)=>'<span><i style="background:'+C[k]+'"></i>'+['酒店','餐厅','景点','机场'][i]+'</span>'))+(compare?'<button class="textbtn" data-return="'+compare+'">返回本餐</button>':area==='sw'&&!picked('3-2')?'仅为备选，尚未安排进城':'虚线示顺序 · 点地名看详情')+'</div>';
  startMap($('mainMap'),area,route())
 }
-function dayHTML(){
- let a=DAYS[day],intro='<div class="hero">'+photo(a.cover,0,true)+'<div><div class="cap">2027 春节　/　DAY 0'+(day+1)+'　'+date(day)+'</div><h1>'+a.title+'</h1><p>'+a.tag+'　·　17 人 · 9 间房</p></div><button class="caption" data-open="'+a.cover+'">图为'+name(a.cover)+'</button></div>';
- let strip='<div class="strip">'+join(DAYS.map((d,i)=>'<button data-day="'+i+'" class="'+(i===day?'active':'')+'"><small><i>D'+(i+1)+'</i>2.'+(9+i)+' '+cn(i)+'</small><b>'+d.city+'</b></button>'))+'</div>';
- let events=join(eventsFor(day).map(([time,title,note,what],i)=>{let is=Array.isArray(what),s=day+'-'+i;
- return '<div id="ev'+s+'" class="ev'+(is?' meal':'')+'"><div class="evhead"><span class="clock">'+time+'</span><h3>'+title+'</h3></div><p>'+note+'</p>'+(is?meal(s):what?'<div class="places">'+join(what.split(' ').map(place))+'</div>':'')+'</div>'}));
- let meals=Object.keys(slots).filter(s=>slots[s].d===day);
- return intro+strip+'<div class="cols"><aside class="pin"><div class="card" id="mapcard"></div><div class="tip"><b>留点余地</b>'+(day===6&&store.flight?depart():day===3&&picked('3-2')?'下高速去汕尾时须确认行李保管、临停和当天的返程拥堵，深圳晚餐时间随之顺延。':a.tip)+'</div><div class="actions bar">'+join(meals.map(s=>'<button class="pill" data-jump="'+s+'">'+slots[s].label+' · '+(picked(s)?name(picked(s)):special(s))+'</button>'))+'</div></aside><div class="card itin"><div class="row"><h2>今天怎么走</h2><button class="chip" data-tab="stay">'+(day===6?'送机倒推':'住 '+name(a.base))+'</button></div><p class="small" style="margin:-5px 0 16px">点餐厅照片看地址、菜品和电话。卡片价为平日参考，选中后可在订餐清单看全团预算。</p>'+flightPanel(day)+walkPanel(day)+events+'<div class="end"><button class="textbtn" data-tab="food">查看订餐清单与预算</button>'+(day===6?'<button class="btn solid" data-tab="stay">检查出发安排</button>':'<button class="btn solid" data-day="'+(day+1)+'">明天 · '+DAYS[day+1].city+'</button>')+'</div></div></div>'
-}
+function dayHTML(){return overview()}
 const ask='你好，想问一下春节期间的午市或晚市。我们共 17 位，希望预留亲子席位。希望同一间房放两桌，或相邻两桌，分别坐 8 位和 9 位，其中一位需要儿童椅。能否安排电梯或一楼、远离吸烟区的位子？能否先上米饭、热汤和单独全熟的清淡菜？请问两桌含茶位、服务费、节日附加费和包房低消一共多少钱？有没有限时、订金和退改截止时间？大巴在哪儿下客最近？';
 function summary(){
  let arr=Object.keys(slots).filter(s=>picked(s)),cost=[0,1].map(i=>arr.reduce((sum,s)=>sum+P[picked(s)].price[i]*17,0));
@@ -237,9 +511,9 @@ function summary(){
 }
 function checklist(){
  let a=summary();
- let out='<div class="card planTab"><div class="row"><div><div class="tiny">02.09 — 02.15　/　两桌 8＋9 人</div><h2 style="margin-top:6px">订餐清单</h2></div><div class="actions"><button class="btn" data-copy="food">复制清单</button><button class="btn solid" data-print>打印七日行程</button></div></div><div class="block"><div class="row"><div><span class="small">已选 '+a.n+' 餐 · 17 人合计备款</span><div class="total">'+a.cost+'</div></div><span class="chip">手动标记已订 '+a.booked+' / '+a.n+'</span></div><p class="small">按各店预留人均乘 17，不是门店报价。未计酒店早餐、自理及机场和服务区用餐、酒水或额外收费。实际以两桌总报价为准。</p></div>';
+ let out='<div class="card planTab"><div class="row"><div><div class="tiny">02.09 — 02.15　/　两桌 8＋9 人</div><h2 style="margin-top:6px">本机订餐清单</h2></div><div class="actions"><button class="btn" data-copy="food">复制清单</button><button class="btn solid" data-print>打印七日行程</button></div></div><div class="block"><div class="row"><div><span class="small">已选 '+a.n+' 餐 · 17 人合计备款</span><div class="total">'+a.cost+'</div></div><span class="chip">手动标记已订 '+a.booked+' / '+a.n+'</span></div><p class="small">按各店预留人均乘 17，不是门店报价。未计酒店早餐、自理及机场和服务区用餐、酒水或额外收费。实际以两桌总报价为准。</p></div>';
  out+='<div class="tip"><b>先问这四餐</b>'+['5-4','4-4','0-4','2-4'].map(s=>(9+slots[s].d)+' 日'+(picked(s)?name(picked(s)):special(s))).join('、')+'。先留同厅两桌，再问菜单。夏宫如超预算，改春满园，两桌按本计划可少预留约 5,950 至 8,670 元。</div><details style="margin:14px 0"><summary style="cursor:pointer">展开订位话术和点菜分工</summary><p class="note">'+ask+'</p><button class="textbtn" data-copy="ask">复制询问话术</button><p style="margin:12px 0">两桌各指定一位大人点菜。每桌先定 1 份汤、1 份主食、2 份蔬菜、3 至 4 份热荤，再按食量补。为需要全熟餐的家人，蛋、肉和海鲜请后厨分开做熟。不给幼儿整颗丸子和带刺鱼块。海鲜称重前复述单价、重量与加工费。</p></details><p class="small">'+localNote()+' 本页不会联系门店。改选不会取消原有订位。</p>';
- out+=newRestaurants();
+ out+='<p class="small">酒店、餐厅和行程可随团更新。这里仅记录本机选餐与电话进度。</p>';
  for(let [s,{d,time,label}] of Object.entries(slots)){
   let k=picked(s),p=P[k];
   out+='<div class="lineitem">'+(k?'<button data-open="'+k+'" data-s="'+s+'">'+photo(k)+'</button>':'')+'<div><div class="tiny">2.'+(9+d)+' · '+cn(d)+'　'+at(s)+' '+label+'</div>'+(k?'<button style="text-align:left;font-weight:650" data-open="'+k+'" data-s="'+s+'">'+full(k)+'</button><div class="small">'+budget(p,17)+'　<a href="tel:'+p.phone.replace(/-/g,'')+'">'+p.phone+'</a>'+(k==='hong'?' 转 3818':'')+'</div>':'<b>'+special(s)+'</b>')+'</div><div class="actions">'+(k?'<select aria-label="'+esc(full(k))+'订位进展" data-status="'+s+'">'+join(states.map(o=>'<option'+(status(s)===o?' selected':'')+'>'+o+'</option>'))+'</select>':'')+'<button class="btn" data-jump="'+s+'">换店</button></div></div>'
@@ -255,19 +529,19 @@ function depart(){
  return '大堂集合 '+clock(leave-20)+'　·　最晚离店 '+clock(leave)+'　·　目标到机场 '+clock(take-180)+'。'+(leave<780?' 13 点前就要走，跳过市区午餐。':picked('6-1')==='hai'&&leave<810?' 这班车赶不上海涛午市，换早茶或在机场吃。':' 可在市区吃'+(picked('6-1')==='hai'?' 11:30 午餐':' 10:45 点心')+'，最晚在集合前半小时回店。')
 }
 function stay(){
- return '<div class="card planTab"><div class="row"><h2>三地住宿与出发</h2><button class="btn" data-print>打印七日行程</button></div><p>杭州飞揭阳 → 潮州 1 晚 → 汕头 2 晚 → 包车至深圳 3 晚 → 飞杭州。酒店为拟选，均未预订。</p><div class="hotelgrid">'+join(hotels.map(([k,span,rate,desc])=>'<div class="card hotel"><button style="width:100%" data-open="'+k+'">'+photo(k)+'</button><div><span class="chip">'+span+'</span><h3 style="margin:8px 0">'+P[k].name+'</h3><b>'+rate+'</b><p class="subtle">'+desc+'</p><div class="actions"><button class="textbtn" data-open="'+k+'">位置和详情</button>'+url(P[k].url,'酒店页面','textbtn')+'</div></div></div>'))+'</div><div class="tip">前 3 晚九间合计参考 <b>¥40,739</b>，深圳尚未计入。此前携程会员查询按 17 成人、9 间筛选，实际入住人数与年龄另核。请用孩子实际年龄重核房量、早餐、总价和退改。</div><div class="block"><h3>初十从深圳出发</h3><p>按起飞前 3 小时到机场，另加 30 分钟机动和 20 分钟大堂集合时间。下方车程是预留值，请按当天路况更新。</p><div class="actions bar"><label>起飞时间　<input id="flight" type="time" value="'+esc(backTime())+'"></label><label>预计车程　<input type="number" id="drive" min="10" max="300" style="width:85px" value="'+esc(store.drive)+'"> 分钟</label></div><div id="calc" class="note">'+depart()+'</div><button style="margin-top:9px" class="textbtn" data-jump="6-1">调整返程日午餐</button></div><div class="block"><h3>出发前一起核对</h3>'+join(todos.map((t,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'" '+(store.checks[i]?'checked':'')+'>'+t+'</label>'))+'<small>'+localNote()+'</small></div></div>'
+ return '<div class="card planTab"><div class="row"><h2>原询价与送机试算</h2><button class="btn" data-print>打印七日行程</button></div><p>杭州飞揭阳 → 潮州 1 晚 → 汕头 2 晚 → 包车至深圳 3 晚 → 飞杭州。酒店为拟选，均未预订。</p><div class="hotelgrid">'+join(hotels.map(([k,span,rate,desc])=>'<div class="card hotel"><button style="width:100%" data-open="'+k+'">'+photo(k)+'</button><div><span class="chip">'+span+'</span><h3 style="margin:8px 0">'+P[k].name+'</h3><b>'+rate+'</b><p class="subtle">'+desc+'</p><div class="actions"><button class="textbtn" data-open="'+k+'">位置和详情</button>'+url(P[k].url,'酒店页面','textbtn')+'</div></div></div>'))+'</div><div class="tip">前 3 晚九间合计参考 <b>¥40,739</b>，深圳尚未计入。此前携程会员查询按 17 成人、9 间筛选，实际入住人数与年龄另核。请用孩子实际年龄重核房量、早餐、总价和退改。</div><div class="block"><h3>初十从深圳出发</h3><p>按起飞前 3 小时到机场，另加 30 分钟机动和 20 分钟大堂集合时间。下方车程是预留值，请按当天路况更新。</p><div class="actions bar"><label>起飞时间　<input id="flight" type="time" value="'+esc(backTime())+'"></label><label>预计车程　<input type="number" id="drive" min="10" max="300" style="width:85px" value="'+esc(store.drive)+'"> 分钟</label></div><div id="calc" class="note">'+depart()+'</div><button style="margin-top:9px" class="textbtn" data-jump="6-1">调整返程日午餐</button></div><div class="block"><h3>出发前一起核对</h3>'+join(todos.map((t,i)=>'<label class="check"><input type="checkbox" data-check="'+i+'" '+(store.checks[i]?'checked':'')+'>'+t+'</label>'))+'<small>'+localNote()+'</small></div></div>'
 }
 function go(t,d=day,jump='',keep=false){
- let y=scrollY;
+ let y=scrollY;if(t==='food'&&tab!=='food')filterKind='picks';
  tab=t;day=d;area=day===3?'all':DAYS[day].areas[0];compare='';
- $('nav').innerHTML=join(Object.keys(tabs).map(k=>'<button class="'+(tab===k?'active':'')+'" data-tab="'+k+'">'+tabs[k]+'</button>'));
- $('page').innerHTML=t==='day'?dayHTML():t==='food'?checklist():t==='walk'?walkHTML():flightsHTML()+stay();
+ $('nav').innerHTML=join(Object.keys(tabs).map(k=>'<button class="'+(tab===k?'active':'')+'" data-tab="'+k+'">'+glyph(k)+({day:'日程',food:'吃饭',walk:'半日游',stay:'机酒'})[k]+'</button>'));
+ $('page').innerHTML=t==='day'?dayHTML():t==='food'?groupMenus():t==='walk'?journalHeading('半天，自选一条路')+walkHTML()+sourceCards('walk'):journalHeading('航班与落脚处')+flightsHTML()+roundup()+stay();
  if(t==='walk'){area=W[selectedWalk].city;startMap($('walkMap'),area,W[selectedWalk].points)}
  if(t==='day'){
   dayMap();let b=document.querySelector('.strip .active'),s=b.parentNode;s.scrollLeft=b.offsetLeft-s.offsetLeft-(s.clientWidth-b.offsetWidth)/2;
  }
  setLocation();
- if(jump)$('ev'+jump).scrollIntoView({block:'start'});else window.scrollTo(0,keep?y:0)
+ if(jump){const el=$('ev'+jump);if(el)el.scrollIntoView({block:'start'})}else window.scrollTo(0,keep?y:0)
 }
 function change(s,k){
  if(!slots[s]||(k&&!slots[s].what.includes(k)))return;
@@ -283,18 +557,13 @@ function listText(){
  }).join('\n\n')
 }
 async function copy(which){
- const t=which==='food'?listText():which==='route'?walkText(W[selectedWalk]):which==='flights'?flightText():ask;
+ const t=which==='brief'?brief(day):which==='food'?listText():which==='route'?walkText(W[selectedWalk]):which==='flights'?flightText():ask;
  try{await navigator.clipboard.writeText(t);msg('已复制')}catch(e){
  let ta=document.createElement('textarea');ta.value=t;ta.style='position:fixed;top:0;left:0;width:90vw;height:45vh;z-index:40;background:white';document.body.appendChild(ta);ta.focus();ta.select();
  try{if(!document.execCommand('copy'))throw Error();ta.remove();msg('已复制')}catch(e){msg('请手动复制已选文字，点空白处关闭');ta.onblur=()=>ta.remove()}
  }
 }
-function preparePrint(){
- $('print').innerHTML=join(DAYS.map((a,d)=>'<div class="paperday"><h2>'+date(d)+'　'+a.title+'</h2><p>'+a.tag+' · 17 人 / 两桌 8＋9 · '+(d===6?depart():'住 '+P[a.base].name)+'</p><p>提醒　'+a.tip+'</p>'+paperExtras(d)+join(eventsFor(d).map(([time,title,note,what],i)=>{
- let s=d+'-'+i,k=slots[s]?picked(s):'',p=P[k],m=slots[s]?'<p><b>'+pickLabel(s)+(p?' · '+status(s)+' · '+p.phone+(k==='hong'?' 转 3818':'')+'</b><br>'+p.address+' · '+budget(p,17)+'<br>'+p.dish:'</b>')+'</p><p>其他选择　'+what.filter(v=>v!==k).map(v=>full(v)+' '+P[v].phone).join('　')+'</p>':'';
- return '<section><b>'+time+'　'+title+'</b><p>'+note+'</p>'+m+'</section>'
- }))+'<p>全熟热菜先上，儿童椅远离热锅。门店需另核春节营业、桌位和总价。进度为手动记录。</p></div>'))
-}
+function preparePrint(){tripPrint()}
 window.addEventListener('beforeprint',preparePrint);
 let drag=null,stopClick=0;
 document.addEventListener('pointerdown',e=>{let el=e.target.closest('.map');if(el&&el.ctx.z>1&&!e.target.closest('button,a'))drag={el,x:e.clientX,y:e.clientY,s:el.ctx.x,t:el.ctx.y,id:e.pointerId}});
@@ -306,6 +575,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#light')){$('light').close();return}
  if(e.target===$('pop')){let b=e.target.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)$('pop').close();return}
  let b=e.target.closest('button,[data-open]');if(!b)return;let v=b.dataset;
+ if(v.filter)return;
  if(v.route)syncRoute(v.route);
  else if(v.addroute)routeToggle(v.addroute);
  else if(v.journey)pickFlight(v.journey);
@@ -318,7 +588,7 @@ document.addEventListener('click',e=>{
  else if(v.pick!==undefined)change(v.s,v.pick);
  else if(v.area){area=v.area;compare='';dayMap()}
  else if(v.compare){compare=v.compare;area=P[slots[compare].what[0]].city;dayMap();$('mapcard').scrollIntoView({block:'nearest'})}
- else if(v.return){let s=v.return;compare='';area=day===3?'all':area;dayMap();$('ev'+s).scrollIntoView({block:'start'})}
+ else if(v.return){let s=v.return;compare='';area=day===3?'all':area;dayMap();if($('ev'+s))$('ev'+s).scrollIntoView({block:'start'})}
  else if(v.jump)go('day',slots[v.jump].d,v.jump);
  else if(v.copy)copy(v.copy);
  else if(v.print!==undefined){preparePrint();window.print()}
@@ -328,7 +598,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
  let b=e.target,v=b.dataset;
- if(v.status){let s=v.status;store.progress[s+picked(s)]=b.value;save();go('food',day,'',true)}
+ if(v.status){filterKind='saved';let s=v.status;store.progress[s+picked(s)]=b.value;save();go('food',day,'',true)}
  if(v.check!==undefined){store.checks[v.check]=b.checked;save()}
  if(b.id==='drive'||b.id==='flight'){
  store.drive=Math.round(Math.max(10,Math.min(300,Number($('drive').value)||70)));$('drive').value=store.drive;store.flight=$('flight').value;save();go('stay',day,'',true);
@@ -431,7 +701,7 @@ function walkHTML(){
  return '<div class="card planTab rshelf"><div class="row"><div><div class="tiny">12 条半日备选　/　可按兴趣分组</div><h2>把下午留给自己</h2></div><div class="seg">'+join(['cz','st','sz'].map(c=>'<button data-route="'+walks.find(a=>a.city===c).id+'" class="'+(w.city===c?'active':'')+'">'+city[c]+'</button>'))+'</div></div><p class="small">每组建议 2 至 5 人。小店不安排全团排队，儿童跟随家长。每人同一时段选一条，不同小组可同时加入。全团原行程和已选餐位保留。</p><div class="rgrid">'+join(group.map(a=>'<button class="rc'+(a===w?' focus':'')+'" data-route="'+a.id+'" aria-pressed="'+(a===w)+'">'+photo(a.cover,0,true)+'<span><small>'+cn(ix(a.dom))+' · '+a.type+(store.side[a.id]?' ✓':'')+'</small><b>'+a.title+'</b></span></button>'))+'</div></div>'+
  '<div class="cols"><aside class="pin"><div class="card"><div class="mapTop"><strong>'+cn(d)+' · '+spanW(w)+'</strong><button class="textbtn" data-day="'+d+'">看当天全团路线</button></div><div class="map" id="walkMap"></div><div class="legend"><span><i style="background:#b24520"></i>吃喝</span><span><i style="background:#086957"></i>游览</span>虚线为顺序，按点位查看高德入口</div></div><div class="tip"><b>在哪里会合</b>'+catchUp[n]+'<br>'+(k?'<button class="textbtn" data-open="'+k+'" data-s="'+s+'">'+evening(n)+'</button>':evening(n))+'</div></aside>'+
  '<div class="card itin"><div class="tiny">'+date(d)+'　/　'+w.type+'</div><h2 style="margin:7px 0">'+w.title+'</h2><div class="rinfo">步行约 '+w.km+' 公里　·　人均预留 ¥'+w.cost+'</div><p>'+w.why+'</p><div class="actions bar"><button class="btn '+(selected?'':'solid')+'" data-addroute="'+w.id+'">'+(selected?'已加入 '+cn(d)+' · 撤下':'加入'+cn(d)+'分组')+'</button><button class="btn" data-copy="route">复制路线与定位</button></div><p class="note">'+splitNote(n)+'</p>'+
- join(w.steps.map(([t,id,txt],i)=>'<div class="rstop"><button data-open="'+id+'">'+photo(id)+'</button><div><b class="rclock">'+t+'　</b><button class="textbtn" data-open="'+id+'">'+name(id)+'</button><p>'+txt+'</p><small>'+url(navUrl(id),'高德定位')+(P[id].shop?'　·　平日约 ¥'+P[id].ref+' / 人':'')+'</small></div></div>'))+
+ referenceRoutes()+join(w.steps.map(([t,id,txt],i)=>'<div class="rstop"><button data-open="'+id+'">'+photo(id)+'</button><div><b class="rclock">'+t+'　</b><button class="textbtn" data-open="'+id+'">'+name(id)+'</button><p>'+txt+'</p><small>'+url(navUrl(id),'高德定位')+(P[id].shop?'　·　平日约 ¥'+P[id].ref+' / 人':'')+'</small></div></div>'))+
  '<div class="tip"><b>排队超过 15 分钟就跳站</b>'+w.cut+'</div><p class="small">里程和分食预算为估算，不含打车、正餐与特别展览。照片可点开看地址与资料。春节营业、售罄、预约及交通管制须当天复核。'+localNote()+'</p><div class="actions"><button class="btn" data-day="'+d+'">返回'+cn(d)+'行程</button><button class="textbtn" data-print>打印已加入的路线</button></div></div></div>';
 }
 function walkText(w){
@@ -477,17 +747,20 @@ const outs=DAYS.length===8?[
  ['南方航空','CZ8591','16:00','18:10','T4',940,'想早些回家可选，跳过市区午餐。'],
  ['中国国航','CA1734','19:05','21:15','T4',800,'展示价较低，先考虑孩子到家的时间。']
 ];
+alignFlights();
 if(store.outbound&&!outs.some(f=>f[1]===store.outbound)){
  store.outbound=outs[0][1];save()
 }
-const outF=()=>outs.find(f=>f[1]===store.outbound)||outs[0],backTime=()=>store.flight||'17:50',backF=()=>backs.find(f=>f[2]===backTime()),lateArrival=()=>outF()[3]==='11:55';
+const outF=()=>outs.find(f=>f[1]===store.outbound)||outs[0],backTime=()=>store.flight||backs[0][2],backF=()=>backs.find(f=>f[2]===backTime()),lateArrival=()=>outF()[3]==='11:55';
 function ticketLink(ret){return 'https://flights.ctrip.com/online/list/oneway-'+(ret?'szx-hgh':'hgh-swa')+'?depdate=2027-02-'+(ret?'15':'0'+monthDay(0))+'&cabin=y&adult=1&child=0&infant=0'}
 function flightName(ret){
  let f=ret?backF():outF();
+ if(f===(ret?backs[0]:outs[0]))return esc(sharedFlightLabel(ret));
  if(!f)return '深圳起飞 '+esc(backTime())+' · 自填时刻';
  return f[0]+' '+f[1]+'　'+f[2]+'–'+f[3]+'　'+(ret?'宝安 T3 → 萧山 '+f[4]:'萧山 '+f[4]+' → 揭阳潮汕')
 }
 function arrivalNote(){
+ if(outF()===outs[0])return esc(sharedArrival());
  if(DAYS.length===8)return '10:10 落地，取行李和点名预留 45 分钟。若 10:55 包车出发，车程 60 至 90 分钟，预计 11:55 至 12:25 到潮州市区。'+(picked('0-1')?'请确认餐厅能在 12:45 前安排两桌，晚点就在机场吃。':'未确认市区两桌或遇延误，就在机场吃午饭，抵店时间相应顺延。');
  return lateArrival()?'机场午饭后再发车，约 15:00 至 16:00 到酒店。'+(DAYS.length===7?'分组先取消，看桥视体力。':'先休息，17:45 再一起吃饭。')+(picked('0-1')?' 已选市区午饭可能来不及，请调整。':''):'取行李与点名预留约 45 分钟，大巴另留 60 至 90 分钟。'+(picked('0-1')?'12:45 前能落座再进城吃，否则改在机场。':'先按机场用餐，也可联系市区餐厅。')
 }
@@ -496,12 +769,12 @@ function flightText(){
 }
 function flightBlock(ret){
  let list=ret?backs:outs,chosen=ret?backF():outF();
- return '<div><div class="row"><strong>'+cn(ret?last:0)+' · '+(ret?'深圳 → 杭州':'杭州 → 揭阳')+'</strong>'+url(ticketLink(ret),'携程查当天','textbtn')+'</div>'+join(list.map((f,i)=>'<button data-journey="'+f[1]+'" aria-pressed="'+(chosen===f)+'" class="ticket '+(chosen===f?'isfly':'')+'"><span class="row"><b>'+f[2]+' – '+f[3]+'</b><b>¥'+f[5]+' 起</b></span><strong>'+f[0]+' '+f[1]+' · '+(ret?'宝安 T3 至萧山 '+f[4]:'萧山 '+f[4]+' 至揭阳')+'</strong><small>'+(chosen===f?'✓ 当前测算　':i===0?'推荐　':'备选　')+f[6]+'</small></button>'))+
- (!ret&&DAYS.length===8?'<p class="small">初三南航 CZ6418 的查询价当时仅显示剩 1 张，未列为团体首选。</p>':'')+
+ return '<div><div class="row"><strong>'+cn(ret?last:0)+' · '+(ret?'深圳 → 杭州':'杭州 → 揭阳')+'</strong>'+url(ticketLink(ret),'携程查当天','textbtn')+'</div>'+join(list.map((f,i)=>'<button data-journey="'+esc(f[1])+'" aria-pressed="'+(chosen===f)+'" class="ticket '+(chosen===f?'isfly':'')+'"><span class="row"><b>'+f[2]+' – '+f[3]+'</b><b>'+(f[5]?'¥'+f[5]+' 起':'待核')+'</b></span><strong>'+esc(f[0]+' '+f[1])+' · '+(ret?'宝安 T3 至萧山 '+f[4]:'萧山 '+f[4]+' 至揭阳')+'</strong><small>'+(chosen===f?'✓ 当前测算　':i===0?'推荐　':'备选　')+esc(f[6])+'</small></button>'))+
+ (!ret&&DAYS.length===8?'<p class="small"></p>':'')+
  '<div class="note">'+(ret?depart():arrivalNote())+'<br><button class="textbtn" data-jump="'+(ret?last:0)+'-1">核对这天的午饭</button></div></div>'
 }
 function flightsHTML(){
- return '<div class="card planTab"><div class="row"><div><div class="tiny">杭州往返　/　2027.02.0'+monthDay(0)+' — 02.15</div><h2>直飞怎么选</h2></div><button class="btn" data-copy="flights">复制拟选航班</button></div><p class="small">点选航班可试算接机和送机，不会购票或替换已选午餐。去程到揭阳潮汕机场，回程从深圳宝安机场起飞。可在住宿表下方自填返程时刻与车程。</p><div class="fgrid">'+flightBlock(false)+flightBlock(true)+'</div><p class="small">2027 年 1 月 1 日上午携程查询的单名成人经济舱起价。航班、航站楼及价格随时可能调整。17 人同班余位、儿童票、税费、行李和退改另核，请按 实际人数与年龄询团体总价。</p></div>'
+ return '<div class="card planTab"><div class="row"><div><div class="tiny">杭州往返　/　2027.02.0'+monthDay(0)+' — 02.15</div><h2>直飞怎么选</h2></div><button class="btn" data-copy="flights">复制拟选航班</button></div><p class="small">杭州飞揭阳，深圳飞杭州。点选仅供本机试算。全团余票、行李及儿童价格待核。</p><div class="fgrid">'+flightBlock(false)+flightBlock(true)+'</div><p class="small">票价仅供参考，备选班次为 2027 年 1 月 1 日携程单名成人经济舱起价。航班、航站楼及价格随时可能调整。17 人同班余位、儿童票、税费、行李和退改另核，请按实际人数与年龄询团体总价。</p></div>'
 }
 function flightPanel(d){
  if(d!==0&&d!==last)return '';
@@ -528,6 +801,203 @@ function paperExtras(d){
  return f+walkPrint(d)
 }
 
+const glyphs={
+ day:'M6 3v4M18 3v4M4 10h16M5 5h14a2 2 0 0 1 2 2v13H3V7a2 2 0 0 1 2-2ZM8 14h2M14 14h2M8 17h2',
+ food:'M5 3v5q0 3 3 3t3-3V3M8 3v18M19 21V3q-5 1-5 11h5',
+ walk:'M4 20V6l5-2 6 2 5-2v14l-5 2-6-2Z M9 4v14M15 6v14',
+ stay:'M3 18v-12M3 15h18v5M3 18h18M3 20v-2M7 12a2 2 0 1 0-.1 0M11 15V9h7q3 0 3 3v3',
+ pin:'M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12ZM12 7a2.3 2.3 0 1 0 .1 0',
+ nav:'M3 10 21 3l-7 18-3-8Z',
+ arrow:'M5 12h14m-6-6 6 6-6 6',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+ phone:'M5 3h4l1 5-2 2q1.5 4.5 6 6l2-2 5 1v4q0 2-3 2C10 20 4 14 3 6q0-3 2-3Z',
+ plane:'m3 14 7-3 2-7q1-2 2 0v7l7 3v2l-7-1v3l2 2h-6l2-2v-3l-9 1Z',
+ lens:'M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 15l5 6',
+ copy:'M8 8h12v13H8zM15 5V3H4v13h1',
+ group:'M8 11a4 4 0 1 0-.1 0M2 20c0-9 12-9 12 0M15 5q5 2 1 6M17 14q5 1 5 6'
+};
+function glyph(n){return '<svg class="symbol" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[n]+'"/></svg>'}
+const seats={qian:'8–10 人大桌',han:'大厅与包厢',cl:'10 人以上大桌',czr:'10 人以上大桌',czb:'有儿童椅',wu:'8–10 人大桌',hong:'酒店内 · 9 间包厢',bei:'有儿童椅',fun:'10 人以上大桌',jian:'10 人以上大桌',stold:'10 人以上大桌',sw4:'10 人以上大桌',hai:'酒店内 · 有包间',hm:'10 人以上大桌',ding:'8–10 人大桌',summer:'10 人以上大桌',run:'8–10 人大桌',chun:'10 人以上大桌',szc:'有儿童椅',sk:'8–10 人大桌',fm:'10 人以上大桌',zai:'10 人以上大桌',wux:'8–10 人大桌',hou:'10 人以上大桌',longfu:'10 人以上大桌',chun2:'10 人以上大桌',rong:'10 人以上大桌',jin:'10 人以上大桌'};
+const why={han:'看完广济桥去凤凰洲。先问同厅两桌，再问包厢。',hong:'住店客人下楼就能吃，方便分批回房休息。',hai:'大巴到深圳后不用再出门，晚到先问最后点餐时间。',wu:'想吃牛肉火锅又需要大桌，先问这家能否留位。',qian:'与酒店同在新洋路，适合早班机后的第一顿晚饭。',xdl13:'西湖散步后吃传统潮菜，餐前约好出菜时间。',huanyan13:'适合慢慢吃一顿家宴，先问哪间包房能放两桌。',cai13:'火锅等位太久，就回酒店附近吃烧鹅和热菜。',donghai13:'讲究传统潮菜的宴席选择，先约定海鲜总价。',wanli13:'58 楼看夜景，大厅和包间都可询价。',yunjing13:'人才公园后顺路。午餐比情人节晚市更值得先问。',longfu:'可按桌提前配热菜，海鲜先问单价和重量。',sk:'明华轮集合后就近吃，先问步行入口和两张邻桌。',ding:'早茶与午饭可以合并，减少重复点餐。',home:'可吃几样潮州点心。用餐时段短，先问团体能否留桌。',ba:'主打现切牛肉。17 人要先问桌型，现场不久等。',jin:'和酒店同在后海片区，适合换换粤菜做法。'};
+const sightKeys=[['揭阳潮汕机场','arr'],['宝安机场','dep'],['开元寺','kai'],['牌坊街','pa'],['广济桥','bridge'],['广济门','bridge'],['西湖','lake'],['小公园','park'],['海关','custom'],['人才公园','talent'],['明华轮','sea'],['海上世界','sea'],['欢乐海岸','oct'],['深圳湾公园','bay'],['温德姆','ch'],['君华海逸','jh'],['凯宾斯基','sh']];
+const cityLabels={8:'初抵潮州',9:'潮州古城',10:'去汕头',11:'汕头老城',12:'去深圳',13:'深圳湾',14:'蛇口',15:'返杭州'};
+const welcomePhoto={8:'bridge',9:'pa',10:'lake',11:'park',12:'bay',13:'oct',14:'sea',15:'sh'};
+const routeIndex=['czfood','cztea','czwalk','czkid','stfood','stcafe','stwalk','stkid','szloft','szfood','szcafe','szwalk'];
+function tagline(key){return P[key].badge||seats[key]||'桌型待问'}
+const ranks={8:['home','qian'],9:['wux','han'],10:['xdl13','ba'],11:['bei','hong'],12:['sw4','hai'],13:['ding','wanli13'],14:['hm','sk'],15:['tea']};
+function isDinner(m){return /晚餐|晚饭|晚市/.test(m[0])}
+function slotFor(d,m){return Object.keys(slots).find(k=>slots[k].d===d&&slots[k].label===(isDinner(m)?'晚餐':'午餐'))}
+function chefChoices(m){return [...new Set(m[3].map(knownPlace).filter(k=>P[k]?.kind==='meal'))]}
+function joinProgramme(){
+ for(const [d,item] of schedule.entries()){
+  for(const m of item.meals){
+   let s=slotFor(d,m);if(!s)continue;
+   const dest=slots[s],available=chefChoices(m);
+   const originalOrder=itinerary.initial?.[d]?.[isDinner(m)?1:0];
+   const same=originalOrder===true;
+   let first=same?ranks[monthDay(d)]?.[isDinner(m)?1:0]:available[0];
+   const list=available.includes(first)?[first,...available.filter(k=>k!==first)]:available;
+   const old=dest.what;
+   if(list.length)old.splice(0,old.length,...list,...old.filter(k=>!list.includes(k)));
+   let tm=m[1].match(/^(\d{2}:\d{2})$/);
+   if(tm)dest.time=tm[1]
+  }
+ }
+}
+function daySights(title){
+ const ids=sightKeys.filter(([term,k])=>title.includes(term)&&P[k]).map(x=>x[1]);
+ return [...new Set(ids)]
+}
+function chosenMeeting(d){
+ const item=schedule[d],mom=monthDay(d);
+ const event=item.events.find(([,title])=>/集合|点名|大巴出发|包车去/.test(title.split('。')[0]))||item.events.find(([,title])=>/集合|点名|大巴出发|包车去/.test(title))||item.events[0];
+ const title=event[1].split('。')[0];
+ const point=daySights(title)[0]||(d===0?'arr':mom===15?'sh':title.includes('包车去汕头')?'ch':null);
+ const titleShort=title.includes('包车去汕头')?'温德姆取行李 · 包车去汕头':title.includes('点名')?'揭阳潮汕机场 · 取齐行李点名':title.includes('大堂集合')?'凯宾斯基大堂集合':title.replace('（车程待核实）','').replace('、看广济桥','');
+ return [event[0],titleShort,point,event[1]]
+}
+function detailsAt(k,slot='',tag=''){
+ const p=P[k];
+ return '<button class="placecard" data-open="'+k+'" data-s="'+slot+'">'+photo(k)+'<span><small>'+esc(tag||city[p.city])+'</small><b>'+esc(name(k))+'</b></span>'+glyph('arrow')+'</button>'
+}
+function menuRow(k,s,tag=''){
+ const p=P[k],selected=s&&store.picks[s]===k;
+ return '<button data-open="'+k+'" data-s="'+s+'" class="dishrow'+(selected?' mine':'')+'">'+photo(k)+'<span class="dishbody"><span class="dmeta">'+esc(selected?'本机已选':tag||p.style)+'<em>¥'+p.ref+' / 人</em></span><b>'+esc(p.name)+'</b><span class="dbranch">'+esc(p.branch)+' · '+distance(k).replace('直线约 ','直线 ')+'</span><span class="roomhint">'+esc(tagline(k))+'</span></span>'+glyph('arrow')+'</button>'
+}
+function mealWidget(d,m){
+ const s=slotFor(d,m),opts=chefChoices(m),personal=s&&store.picks[s]&&picked(s),num=monthDay(d);
+ const suggestions=s?slots[s].what.filter(k=>opts.includes(k)):opts;
+ let main=personal||suggestions[0],more=suggestions.filter(k=>k!==main);
+ const unknown=m[3].filter(n=>!knownPlace(n)).map(n=>dataName(n));
+ let alternate=num===12&&!isDinner(m)?'沿途先在服务区吃，以下餐厅需要下高速。':!isDinner(m)&&d===0?'仅在确认两桌且 12:45 前能坐下时进城。':'';
+ return '<div class="mealbox livefood"'+(s?' id="ev'+s+'"':'')+'><div class="mealcap"><b>'+esc(m[0].split(' · ')[0])+'</b><span>'+esc(m[1])+' · 两桌 8＋9</span></div>'+
+ (alternate?'<p class="mealcall">'+alternate+'</p>':'')+
+ (main?menuRow(main,s||'',alternate?'备选门店':personal?'本机选择':num===14&&main==='yunjing13'?'高预算备选':'先问这家'):'')+
+ (main&&why[main]?'<p class="mealwhy">'+why[main]+'</p>':'')+
+ (unknown.length?'<div class="tripoptions">'+unknown.join('　')+'</div>':'')+
+ '<div class="optionsrow">'+(more.length?'<details><summary>另看 '+more.length+' 家备选</summary>'+join(more.map(k=>menuRow(k,s||'')))+'</details>':'')+
+ (s?'<div class="quicktools"><button data-compare="'+s+'">'+glyph('pin')+'地图比较</button><button data-pick="" data-s="'+s+'">本机自理</button></div>':'')+'</div>'+
+ (s&&store.picks[s]===''?'<p class="mealwhy">本机已设为自理，餐厅仍可查看。</p>':'')+
+ (m[2]?'<details class="moretext"><summary>用餐提示</summary><p>'+esc(m[2])+'</p></details>':'')+'</div>'
+}
+function agenda(d){
+ const item=schedule[d],events=item.events,link=new Map(),rest=[];
+ for(const m of item.meals){
+  const key=isDinner(m)?/晚餐|晚饭/:/午餐|午饭|服务区休息、用餐/;
+  let i=events.findIndex(([t,title])=>key.test(title.split('。')[0])&&!/先确认|再确认|或晚到/.test(title.split('。')[0]));
+  if(i<0)i=events.findIndex(([t])=>t===m[1]);
+  if(i<0||link.has(i))rest.push(m);else link.set(i,m)
+ }
+ const out=events.map(([t,v],i)=>{
+   let [heading,...parts]=v.split('。'),note=parts.filter(Boolean).join('。');
+   const sights=daySights(heading).filter(k=>k!=='arr'&&k!=='dep'&&P[k].kind!=='hotel');
+   const meet=/集合|点名/.test(heading);
+   heading=heading.replace(/（见下方备选）|（酒店附近，见下方备选）/g,'').replace('（车程待核实）','');
+   if(/航班|CA8353|GJ8966/.test(heading))note=note.split('（携程')[0].replace('（票价仅供参考','，票价仅供参考');
+   note=note.replace('见下方正餐备选（可多选比较）','').replace('晚餐保留，','');
+   const aux=link.has(i)?mealWidget(d,link.get(i)):'';
+   const optional=heading.includes('小组')&&heading.includes('备选');
+   return '<section class="step'+(meet?' meet':'')+'"><time>'+esc(t)+'</time><div class="steptxt"><h3>'+esc(heading)+'</h3>'+(note?'<p>'+esc(note)+'</p>':'')+
+   (sights.length?'<div class="miniPlaces">'+join(sights.map(k=>detailsAt(k,'','位置与实景')))+'</div>':'')+
+   (optional?'<button class="microaction" data-tab="walk">'+glyph('walk')+'挑一条半日路线 '+glyph('arrow')+'</button>':'')+'</div>'+aux+'</section>'
+ });
+ return join(out)+join(rest.map(m=>mealWidget(d,m)))
+}
+function overview(){
+ const n=monthDay(day),item=schedule[day],d=DAYS[day],photoKey=P[welcomePhoto[n]]?welcomePhoto[n]:d.cover;
+ const [t,label,spot]=chosenMeeting(day);
+ const subj=day===last?'返回杭州':day===0?'第一天 · 从杭州出发':n===12?'包车转场':n===10?'潮汕两城':'在地一日';
+ const cover='<section class="journeycover">'+photo(photoKey,0,true)+'<div class="shade"></div><div class="covertxt"><small>DAY '+String(day+1).padStart(2,'0')+'　/　'+date(day)+'</small><h1>'+esc(item.title)+'</h1><p>'+esc(item.note.split('。').slice(1).join('。')||subj)+'</p></div><button class="fotolabel" data-open="'+photoKey+'">'+name(photoKey)+' ↗</button></section>';
+ const rail='<div class="strip" aria-label="逐日切换">'+join(schedule.map((v,i)=>'<button data-day="'+i+'" class="'+(i===day?'active':'')+'" aria-pressed="'+(i===day)+'"><span>2.'+monthDay(i)+'　'+cn(i)+'</span><b>'+esc(cityLabels[monthDay(i)]||v.title)+'</b></button>'))+'</div>';
+ const meet='<div class="meetbar">'+glyph('group')+'<div><small>全团提醒</small><strong>'+esc(t)+'</strong></div><b>'+esc(label)+'</b>'+(spot?'<button data-open="'+spot+'" aria-label="查看集合位置">'+glyph('pin')+'</button>':'')+'</div>';
+ const innKey=day===last?'sh':d.base,innLabel=day===last?'今天退房':'今晚入住';
+ let stays=itinerary.hotels.find(a=>a[0].includes(city[P[innKey].city]));
+ const baseTag=stays?stays[1]:P[innKey].name;
+ const stay='<button class="innrow" '+(knownPlace(baseTag)===innKey?'data-open="'+innKey+'"':'data-tab="stay"')+'>'+glyph('stay')+'<span><small>'+innLabel+'</small><b>'+esc(baseTag)+'</b></span>'+glyph('arrow')+'</button>';
+ const tb='<div class="visbar"><button data-pane="list" aria-pressed="true">'+glyph('day')+'时间轴</button><button data-pane="map" aria-pressed="false">'+glyph('pin')+'地图</button></div>';
+ const copyIt='<button class="copybrief" data-copy="brief">'+glyph('copy')+'复制今日安排</button>';
+ const next=day===last?'<button class="nextday" data-tab="stay">核对返程航班':'<button class="nextday" data-day="'+(day+1)+'">明天 · '+esc(schedule[day+1].title);
+ return rail+cover+meet+tb+'<div class="cols newcols" id="twopanes"><aside class="pin"><div id="mapcard" class="card"></div>'+stay+'<div class="mapcaption">大巴上下客点请先让司机与酒店确认。地图虚线只表示顺序，点地点可用高德导航。</div></aside><div class="card itin"><div class="storyhead"><h2>今天怎么走</h2>'+copyIt+'</div><div class="nightmini">'+stay+'</div>'+agenda(day)+'<div class="nextwrap">'+next+glyph('arrow')+'</button></div></div></div>'
+}
+function switchPane(mode){
+ const holder=$('twopanes');if(!holder)return;
+ holder.classList.toggle('mapping',mode==='map');
+ for(const b of document.querySelectorAll('[data-pane]'))b.setAttribute('aria-pressed',String(b.dataset.pane===mode));
+ if(mode==='map')dayMap()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-pane],[data-compare],[data-return],[data-filter]');
+ if(!b)return;
+ if(b.dataset.pane)switchPane(b.dataset.pane);
+ if(b.dataset.compare){switchPane('map');$('mapcard').scrollIntoView({block:'nearest'})}
+ if(b.dataset.return){switchPane('list');let el=$('ev'+b.dataset.return);if(el)el.scrollIntoView({block:'start'})}
+ if(b.dataset.filter){filterKind=b.dataset.filter;go('food',day,'',true)}
+});
+let filterKind='picks';
+function journalHeading(tab){
+ return '<div class="journalheading"><small>'+esc(itinerary.stamp)+' 更新　·　'+(itinerary.id==='A'?'初三':'初四')+'出发</small><h1>'+tab+'</h1></div>'
+}
+function groupMenus(){
+ const toolbar=[['picks','优先询位'],['cz','潮州'],['st','汕头'],['sz','深圳'],['sw','转场'],['saved','本机清单']];
+ const tabs=join(toolbar.map(([k,v])=>'<button data-filter="'+k+'" aria-pressed="'+(filterKind===k)+'">'+v+'</button>'));
+ const base=journalHeading('这几天吃什么')+'<div class="filtergroup">'+tabs+'</div>';
+ if(filterKind==='saved')return base+checklist();
+ const extras=['han','xdl13','huanyan13','qian','hong','cai13','wu','donghai13','hai','wanli13','sk','yunjing13'];
+ const available=new Set(itinerary.places.map(v=>knownPlace(v[0])).filter(Boolean));
+ const chosen=(filterKind==='picks'?extras.filter(k=>available.has(k)):Array.from(available).filter(k=>P[k].city===filterKind&&P[k].kind==='meal'));
+ const option=k=>{const p=P[k];let ss=Object.keys(slots).filter(s=>slots[s].what.includes(k));return '<article class="menuprofile"><button class="plate" data-open="'+k+'">'+photo(k,0,true)+'<span>'+city[p.city]+'　/　'+esc(p.style)+'</span></button><div class="dishcopy"><div class="row"><button class="dishtitle" data-open="'+k+'">'+esc(p.name)+'</button><strong>¥'+p.ref+'<small> / 人</small></strong></div><p class="branchline">'+esc(p.branch)+' · '+distance(k)+'</p><div class="dtag">'+esc(tagline(k))+'</div><p class="reason">'+esc(why[k]||p.hint)+'</p><div class="slotlinks">'+join(ss.map(s=>'<button data-open="'+k+'" data-s="'+s+'">'+cn(slots[s].d)+slots[s].label+(picked(s)===k?' ✓':'')+'</button>'))+'</div><div class="phonebar"><a href="tel:'+p.phone.replace(/[^0-9]/g,'')+'">'+glyph('phone')+esc(p.phone)+'</a><button data-open="'+k+'">看图与定位 '+glyph('arrow')+'</button></div></div></article>'};
+ const snacks=Array.from(available).filter(k=>P[k].city===filterKind&&P[k].kind!=='meal');
+ const unknown=itinerary.places.filter(p=>!knownPlace(p[0]));
+ return base+'<div class="diningnote"><div><b>17 位 · 一桌 8 人，一桌 9 人</b><p>优先问同厅相邻两桌、儿童椅和最晚下单时间。标价为平日人均，春节营业、套餐、包厢低消和余位待门店确认。</p></div><button class="btn" data-copy="ask">'+glyph('copy')+'复制询位话术</button></div>'+
+ '<div class="profilegrid">'+join(chosen.map(option))+'</div>'+
+ (snacks.length?'<h2 class="shead">小组小吃与咖啡</h2><div class="snackgrid">'+join(snacks.map(k=>detailsAt(k,'','参考 ¥'+P[k].ref+' / 人')))+'</div>':'')+
+ (unknown.length?'<div class="card planTab"><h2>新加入的店</h2>'+join(unknown.map(([k,addr,body])=>'<div class="tripsub">'+dataName(k,addr)+'<p>'+esc(addr+'　'+body)+'</p></div>'))+'</div>':'')+
+ '<details class="card planTab freshlist"><summary>查看全团每日选项及全部门店资料</summary>'+sourceCards('food')+'</details>'
+}
+function referenceRoutes(){
+ const w=W[selectedWalk],idx=routeIndex.indexOf(selectedWalk),r=itinerary.routes[idx];
+ return '<div class="card planTab currentroute"><div class="tiny">当天分组 · 行程提醒</div><h2>'+esc(r?r[1]:w.title)+'</h2><p>'+esc(r?r[2]:w.why)+'</p></div>'
+}
+function extrasForPlace(k){
+ const p=P[k],row=itinerary.places.find(a=>knownPlace(a[0])===k);
+ const note=row?'<details class="moretext"><summary>行程里的门店备注</summary><p>'+esc(row[1]+'　'+row[2])+'</p></details>':'';
+ if(p.kind!=='meal')return note;
+ return '<div class="dtag">'+esc(tagline(k))+'</div><p class="reason">'+esc(why[k]||'请先问 8 人和 9 人两桌能否同时入座。')+'</p>'+
+ (p.source?'<p class="sourceband">'+url(p.source,p.sourceTitle+' ↗')+'</p>':'')+
+ (k==='yunjing13'?'<p>'+url('https://www.raffles.com/zh/shenzhen/dining/yun-jing/.html','莱佛士 · 餐厅与包房')+'</p>':'')+note
+}
+function roundup(){
+ const here=itinerary.hotels.find(row=>row[0].includes('汕头'));
+ const label=itinerary.id==='A'?'初三 · 8 天 7 晚':'初四 · 7 天 6 晚';
+ return '<section class="card planTab liveinn"><div class="row"><h2>三地住宿</h2><span>'+label+'</span></div><div class="staygrid">'+join(itinerary.hotels.map(([place,n,a,desc])=>{
+ let id=knownPlace(n);
+ return '<div class="hcard">'+(id?'<button data-open="'+id+'">'+photo(id,0,true)+'</button>':'')+'<div><div class="tiny">'+esc(place)+'</div><h3>'+dataName(n,a)+'</h3><p>'+esc(a)+'</p><p>'+esc(desc)+'</p>'+(id?'<button data-open="'+id+'" class="textbtn">'+glyph('pin')+'位置与酒店资料</button>':'')+'</div></div>'
+ }))+'</div></section>'
+}
+function brief(d){
+ const v=schedule[d],[t,label]=chosenMeeting(d);
+ let m=v.meals.map(a=>{
+   const slot=slotFor(d,a),keys=chefChoices(a);
+   const k=slot&&slots[slot].what.find(z=>keys.includes(z));
+   const info=k?full(k):a[3][0]||'另行确认';
+   const alt=monthDay(d)===12&&!isDinner(a)?'服务区用餐，汕尾市区仅作备选':d===0&&!isDinner(a)?'进城前先确认座位，来不及就在机场吃':info+'（待确认）';
+   return a[0].split(' · ')[0]+'　'+alt
+ });
+ return ['岭南过年 · '+date(d)+'　'+v.title,'全团提醒　'+t+' '+label,'',...v.events.map(([time,z])=>time+'　'+z.split('。')[0]),'',...m,'',v.note,'查看位置与详情　'+location.href].join('\n')
+}
+function chargeAhead(){
+ const [a,b]=itinerary.flights;
+ return '<p class="localstatus">当前选择只在此设备试算，不会购票或修改全团行程。</p>'
+}
+function quickLink(k){
+ let p=P[k];
+ return '<div class="entrylinks">'+(p.phone?'<a href="tel:'+p.phone.replace(/[^0-9]/g,'')+'">'+glyph('phone')+' '+esc(p.phone)+'</a>':'')+url(navUrl(k),'高德导航 '+glyph('nav'))+'</div>'
+}
+function callChecklist(){
+ return '<div class="howtocall"><h3>打电话时，一次问清</h3><p>先报公历日期和到店时间。需要一桌 8 位、一桌 9 位，有一把儿童椅。请问两桌能否相邻，是否有电梯，大巴在哪下客？</p><p>问春节套餐、每桌低消、茶位和服务费。请店里先上热饭和汤，海鲜先确认重量和总价。记录订金和最迟取消时间。</p><button class="textbtn" data-copy="ask">'+glyph('copy')+'复制询位话术</button></div>'
+}
+
+joinProgramme();
 const backgrounds={};
 function loadBackground(r){
  if(M[r])return;
@@ -540,12 +1010,12 @@ function loadBackground(r){
  }
 }
 function setLocation(){
- const target=tab==='walk'?'route-'+selectedWalk:tab==='day'?'day-'+monthDay(day):tab;
+ const target=tab==='food'&&filterKind!=='picks'?'food-'+filterKind:tab==='walk'?'route-'+selectedWalk:tab==='day'?'day-'+monthDay(day):tab;
  try{history.replaceState(null,'','#'+target)}catch(e){}
 }
 async function shareHere(){
  const link=location.href;
- const txt=tab==='walk'?W[selectedWalk].title:tab==='day'?date(day)+' '+DAYS[day].title:tabs[tab];
+ const txt=tab==='walk'?W[selectedWalk].title:tab==='day'?date(day)+' '+schedule[day].title:tabs[tab];
  if(navigator.share)try{await navigator.share({title:document.title,text:'岭南过年 · '+txt,url:link});return}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(link);msg('已复制本页链接。各人的选择保存在各自设备。')}
  catch(e){window.prompt('复制本页链接',link)}
@@ -554,6 +1024,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-share]'))shareH
 function bootDay(){
  let h=location.hash.slice(1);
  if(/^route-[a-z]+$/.test(h)&&W[h.slice(6)])return syncRoute(h.slice(6));
+ if(/^food-(cz|st|sz|sw|saved)$/.test(h)){filterKind=h.slice(5);tab='food';return go('food')}
  if(['food','stay'].includes(h))return go(h);
  let d=/^day-\d{1,2}$/.test(h)?ix(+h.slice(4)):0;
  go('day',DAYS[d]?d:0)
